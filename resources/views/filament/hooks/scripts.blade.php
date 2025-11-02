@@ -214,44 +214,65 @@
         });
     }
     
+    // Prevent navigation for photo and name columns
+    function preventNavigationForPhotoAndName() {
+        document.addEventListener('click', function(e) {
+            // Check if click is in first column (photo) or second column (name)
+            const cell = e.target.closest('td');
+            if (!cell) return;
+            
+            const row = cell.closest('tr');
+            if (!row) return;
+            
+            // Get all cells in this row
+            const cells = Array.from(row.querySelectorAll('td'));
+            const cellIndex = cells.indexOf(cell);
+            
+            // If click is on first column (photo) or second column (name) - prevent navigation
+            if (cellIndex === 0 || cellIndex === 1) {
+                // Check if click is on copy icon - handle separately
+                const copyIcon = e.target.closest('.copy-name-icon');
+                if (copyIcon) {
+                    // Prevent navigation
+                    e.preventDefault();
+                    e.stopPropagation();
+                    e.stopImmediatePropagation();
+                    
+                    const productName = copyIcon.getAttribute('data-name');
+                    if (productName) {
+                        // Copy to clipboard
+                        if (navigator.clipboard && navigator.clipboard.writeText) {
+                            navigator.clipboard.writeText(productName).then(function() {
+                                showCopyFeedback(copyIcon, row);
+                            }).catch(function(err) {
+                                console.error('Failed to copy: ', err);
+                                fallbackCopyTextToClipboard(productName, copyIcon, row);
+                            });
+                        } else {
+                            fallbackCopyTextToClipboard(productName, copyIcon, row);
+                        }
+                    }
+                    return false;
+                }
+                
+                // If click is on photo or name cell (but not on copy icon), prevent navigation
+                const link = e.target.closest('a');
+                if (link && (cellIndex === 0 || cellIndex === 1)) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    e.stopImmediatePropagation();
+                    return false;
+                }
+            }
+        }, true); // Use capture phase to catch before navigation
+    }
+    
     // Copy product name to clipboard functionality
     function initCopyName() {
         // Add icons first
         addCopyIconsToNames();
         
-        document.addEventListener('click', function(e) {
-            // Check if click is on icon or SVG inside
-            const copyIcon = e.target.closest('.copy-name-icon');
-            if (!copyIcon) return;
-            
-            // Prevent navigation
-            e.preventDefault();
-            e.stopPropagation();
-            e.stopImmediatePropagation();
-            
-            const productName = copyIcon.getAttribute('data-name');
-            if (!productName) return;
-            
-            // Find the row for feedback
-            const row = copyIcon.closest('tr');
-            
-            // Copy to clipboard
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(productName).then(function() {
-                    // Show feedback
-                    showCopyFeedback(copyIcon, row);
-                }).catch(function(err) {
-                    console.error('Failed to copy: ', err);
-                    // Fallback for older browsers
-                    fallbackCopyTextToClipboard(productName, copyIcon, row);
-                });
-            } else {
-                // Fallback for older browsers
-                fallbackCopyTextToClipboard(productName, copyIcon, row);
-            }
-            
-            return false;
-        }, true); // Use capture phase to catch before link navigation
+        // Navigation prevention is handled in preventNavigationForPhotoAndName
     }
     
     // Show copy feedback
@@ -310,6 +331,9 @@
     
     // Initialize copy functionality
     initCopyName();
+    
+    // Prevent navigation for photo and name columns
+    preventNavigationForPhotoAndName();
     
     // Re-initialize when Livewire updates
     if (window.Livewire) {

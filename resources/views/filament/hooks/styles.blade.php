@@ -10,6 +10,13 @@
         position: relative;
         display: inline-block;
         z-index: 1;
+        margin-top: -10px !important;
+    }
+    
+    /* Also target the image directly in the first column */
+    .fi-ta-table tbody tr td:first-child .product-image-preview,
+    .fi-ta-table tbody tr td:first-child img {
+        margin-top: -10px !important;
     }
 
     .product-image-preview-tooltip {

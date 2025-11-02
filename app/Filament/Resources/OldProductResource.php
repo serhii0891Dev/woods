@@ -315,6 +315,7 @@ class OldProductResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->recordUrl(null) // Отключаем навигацию для всей строки
             ->columns([
                 Tables\Columns\ImageColumn::make('main_image')
                     ->label('Фото')
@@ -345,7 +346,9 @@ class OldProductResource extends Resource
                 Tables\Columns\TextColumn::make('model')
                     ->label('Артикул')
                     ->searchable()
-                    ->sortable(),
+                    ->sortable()
+                    ->url(fn ($record) => static::getUrl('edit', ['record' => $record]))
+                    ->openUrlInNewTab(false),
                 
                 Tables\Columns\TextColumn::make('categories.name')
                     ->label('Категории')
@@ -363,7 +366,9 @@ class OldProductResource extends Resource
                     ->label('Цена')
                     ->money('RUB')
                     ->sortable()
-                    ->width('120px'),
+                    ->width('120px')
+                    ->url(fn ($record) => static::getUrl('edit', ['record' => $record]))
+                    ->openUrlInNewTab(false),
                 
                 Tables\Columns\TextColumn::make('special')
                     ->label('Спец. цена')
@@ -386,7 +391,9 @@ class OldProductResource extends Resource
                         'success' => 7,
                         'danger' => 5,
                         'warning' => fn ($state) => in_array($state, [10, 8, 9, 11]),
-                    ]),
+                    ])
+                    ->url(fn ($record) => static::getUrl('edit', ['record' => $record]))
+                    ->openUrlInNewTab(false),
                 
                 Tables\Columns\TextColumn::make('bookingManager.name')
                     ->label('Менеджер брони')
