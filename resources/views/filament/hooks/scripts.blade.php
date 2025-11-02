@@ -56,13 +56,17 @@
                 }
                 
                 function positionTooltip() {
+                    // Force tooltip to be visible to get dimensions
+                    tooltip.style.visibility = 'visible';
+                    tooltip.style.opacity = '0';
+                    
                     const tooltipRect = tooltip.getBoundingClientRect();
                     
                     // Center horizontally relative to cell center
                     const cellCenterX = rect.left + rect.width / 2;
                     let left = cellCenterX - tooltipRect.width / 2;
                     
-                    // Position above the cell
+                    // ALWAYS position ABOVE the cell
                     let top = rect.top + scrollY - tooltipRect.height - 15;
                     
                     // Adjust if tooltip goes off screen horizontally
@@ -74,9 +78,9 @@
                         left = viewportWidth - tooltipRect.width - padding;
                     }
                     
-                    // Adjust if tooltip goes off screen vertically (show below instead)
+                    // If tooltip goes off screen at top, adjust but keep above
                     if (top < scrollY + padding) {
-                        top = rect.bottom + scrollY + 15;
+                        top = scrollY + padding;
                     }
                     
                     tooltip.style.left = left + 'px';

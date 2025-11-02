@@ -34,11 +34,15 @@
         transform: translateY(0) scale(1) !important;
     }
 
+    .product-image-preview-tooltip {
+        padding: 10px !important;
+    }
+
     .product-image-preview-tooltip img {
         width: 100% !important;
         height: auto !important;
-        max-width: 500px;
-        min-width: 300px;
+        max-width: 300px !important;
+        max-height: 300px !important;
         object-fit: contain;
         border-radius: 8px;
         box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
