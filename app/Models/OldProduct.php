@@ -85,8 +85,8 @@ class OldProduct extends Model
             });
         }
         
-        // Добавляем полные URL для изображений
-        $baseUrl = rtrim(config('app.url'), '/');
+        // Добавляем полные URL для изображений (используем production домен)
+        $baseUrl = 'https://woodstream.online';
         $images = array_map(function($img) use ($baseUrl) {
             if (!str_starts_with($img, 'http')) {
                 // Убеждаемся что путь начинается со слеша
@@ -103,7 +103,8 @@ class OldProduct extends Model
 
     public function getMainImageAttribute()
     {
-        $baseUrl = rtrim(config('app.url'), '/');
+        // Используем production домен для изображений
+        $baseUrl = 'https://woodstream.online';
         $avatar = $this->avatar;
         
         if ($avatar && !str_starts_with($avatar, 'http')) {
