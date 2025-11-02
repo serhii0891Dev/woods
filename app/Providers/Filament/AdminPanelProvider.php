@@ -45,6 +45,7 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->brandName('WOODSTREAM')
             ->login()
+            ->homeUrl(OldProductResource::getUrl('index'))
             ->sidebarWidth('200px')
             ->maxContentWidth('full')
             ->colors([
@@ -69,9 +70,7 @@ class AdminPanelProvider extends PanelProvider
                 SocialNetworkResource::class,
             ])
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
-            ->pages([
-                Pages\Dashboard::class,
-            ])
+            ->pages([])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
             ->widgets([
                 Widgets\AccountWidget::class,
