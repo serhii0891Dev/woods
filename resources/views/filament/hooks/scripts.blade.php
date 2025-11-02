@@ -156,12 +156,12 @@
             // Skip if already processed
             if (cell.dataset.copyProcessed === 'true') return;
             
-            // Find the link with name
-            const link = cell.querySelector('a[href*="/edit"]');
-            if (!link) return;
+            // Find the text label (now without link since url(null) was set)
+            const labelSpan = cell.querySelector('.fi-ta-text-item-label');
+            if (!labelSpan) return;
             
-            // Get product name from link text
-            const productName = link.textContent?.trim() || '';
+            // Get product name from label text
+            const productName = labelSpan.textContent?.trim() || '';
             if (!productName || productName === '') return;
             
             // Check if icon already exists
@@ -196,19 +196,18 @@
             
             iconWrapper.appendChild(icon);
             
-            // Insert icon right after the link text (inside the link, after text)
-            const textNodes = Array.from(link.childNodes).filter(node => node.nodeType === Node.TEXT_NODE);
-            if (textNodes.length > 0) {
-                // Insert space and icon after last text node
-                const lastTextNode = textNodes[textNodes.length - 1];
+            // Insert icon right after the label span (inside fi-ta-text-item div)
+            const textItem = cell.querySelector('.fi-ta-text-item');
+            if (textItem) {
+                // Insert space and icon after label
                 const space = document.createTextNode('\u00A0'); // Non-breaking space
-                link.insertBefore(space, lastTextNode.nextSibling);
-                link.insertBefore(iconWrapper, space.nextSibling);
+                textItem.insertBefore(space, labelSpan.nextSibling);
+                textItem.insertBefore(iconWrapper, space.nextSibling);
             } else {
-                // If no text nodes, append to link
+                // Fallback: insert after labelSpan parent
                 const space = document.createTextNode('\u00A0');
-                link.appendChild(space);
-                link.appendChild(iconWrapper);
+                labelSpan.parentNode.insertBefore(space, labelSpan.nextSibling);
+                labelSpan.parentNode.insertBefore(iconWrapper, space.nextSibling);
             }
             
             cell.dataset.copyProcessed = 'true';

@@ -320,6 +320,8 @@ class OldProductResource extends Resource
                     ->label('Фото')
                     ->circular()
                     ->size(48)
+                    ->url(null)
+                    ->action(null)
                     ->extraAttributes([
                         'class' => 'product-image-preview',
                         'style' => 'width: 3rem; height: 3rem; cursor: pointer; transition: transform 0.2s ease;'
@@ -330,6 +332,8 @@ class OldProductResource extends Resource
                     ->searchable()
                     ->sortable()
                     ->limit(50)
+                    ->url(null)
+                    ->action(null)
                     ->tooltip(function (Tables\Columns\TextColumn $column): ?string {
                         $state = $column->getState();
                         if (!$state || strlen($state) <= 50) {
