@@ -45,7 +45,7 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->brandName('WOODSTREAM')
             ->login()
-            ->homeUrl(OldProductResource::getUrl('index'))
+            ->homeUrl('/admin/old-products')
             ->sidebarWidth('200px')
             ->maxContentWidth('full')
             ->colors([
