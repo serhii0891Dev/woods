@@ -318,7 +318,11 @@ class OldProductResource extends Resource
             ->columns([
                 Tables\Columns\ImageColumn::make('main_image')
                     ->label('Фото')
-                    ->circular(),
+                    ->circular()
+                    ->size(96)
+                    ->extraAttributes([
+                        'style' => 'width: 6rem; height: 6rem;'
+                    ]),
                 
                 Tables\Columns\TextColumn::make('name')
                     ->label('Название')
