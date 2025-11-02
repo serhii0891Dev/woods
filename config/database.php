@@ -118,10 +118,16 @@ return [
             'url' => env('PROD_DB_URL'),
             'host' => env('PROD_DB_HOST', env('DB_HOST', '85.198.119.37')),
             'port' => env('PROD_DB_PORT', env('DB_PORT', '3306')),
-            // На dev сервере используем DB_DATABASE, на prod - PROD_DB_DATABASE
-            'database' => env('PROD_DB_DATABASE', env('DB_DATABASE', 'new_woodstre')),
-            'username' => env('PROD_DB_USERNAME', env('DB_USERNAME', 'new_woodstre')),
-            'password' => env('PROD_DB_PASSWORD', env('DB_PASSWORD', 'yHQhKKgWh8QbRcXk')),
+            // На dev сервере (APP_ENV=local) используем DB_DATABASE, на prod - PROD_DB_DATABASE
+            'database' => env('APP_ENV') === 'local'
+                ? env('DB_DATABASE', 'new_woodstre')
+                : env('PROD_DB_DATABASE', 'new_woodstream'),
+            'username' => env('APP_ENV') === 'local'
+                ? env('DB_USERNAME', 'new_woodstre')
+                : env('PROD_DB_USERNAME', 'new_woodstre'),
+            'password' => env('APP_ENV') === 'local'
+                ? env('DB_PASSWORD', 'yHQhKKgWh8QbRcXk')
+                : env('PROD_DB_PASSWORD', 'yHQhKKgWh8QbRcXk'),
             'unix_socket' => env('PROD_DB_SOCKET', ''),
             'charset' => env('PROD_DB_CHARSET', 'utf8mb4'),
             'collation' => env('PROD_DB_COLLATION', 'utf8mb4_unicode_ci'),
