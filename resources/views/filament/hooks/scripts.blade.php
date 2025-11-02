@@ -41,25 +41,52 @@
                 cell.appendChild(tooltip);
             }
             
-            // Position tooltip on hover
+            // Position tooltip on hover using fixed positioning
             cell.addEventListener('mouseenter', function() {
                 const rect = cell.getBoundingClientRect();
-                const tooltipRect = tooltip.getBoundingClientRect();
-                const scrollLeft = window.pageXOffset || document.documentElement.scrollLeft;
+                const scrollX = window.pageXOffset || document.documentElement.scrollLeft;
+                const scrollY = window.pageYOffset || document.documentElement.scrollTop;
                 
-                // Center horizontally relative to cell
-                let left = (rect.width / 2) - (tooltipRect.width / 2);
-                
-                // Adjust if tooltip goes off screen
-                const viewportWidth = window.innerWidth;
-                const tooltipLeft = rect.left + left;
-                if (tooltipLeft < 10) {
-                    left = 10 - rect.left;
-                } else if (tooltipLeft + tooltipRect.width > viewportWidth - 10) {
-                    left = viewportWidth - 10 - tooltipRect.width - rect.left;
+                // Wait for image to load to get actual dimensions
+                const tooltipImg = tooltip.querySelector('img');
+                if (tooltipImg.complete) {
+                    positionTooltip();
+                } else {
+                    tooltipImg.addEventListener('load', positionTooltip, { once: true });
                 }
                 
-                tooltip.style.left = left + 'px';
+                function positionTooltip() {
+                    const tooltipRect = tooltip.getBoundingClientRect();
+                    
+                    // Center horizontally relative to cell center
+                    const cellCenterX = rect.left + rect.width / 2;
+                    let left = cellCenterX - tooltipRect.width / 2;
+                    
+                    // Position above the cell
+                    let top = rect.top + scrollY - tooltipRect.height - 15;
+                    
+                    // Adjust if tooltip goes off screen horizontally
+                    const viewportWidth = window.innerWidth;
+                    const padding = 10;
+                    if (left < padding) {
+                        left = padding;
+                    } else if (left + tooltipRect.width > viewportWidth - padding) {
+                        left = viewportWidth - tooltipRect.width - padding;
+                    }
+                    
+                    // Adjust if tooltip goes off screen vertically (show below instead)
+                    if (top < scrollY + padding) {
+                        top = rect.bottom + scrollY + 15;
+                    }
+                    
+                    tooltip.style.left = left + 'px';
+                    tooltip.style.top = top + 'px';
+                }
+            });
+            
+            // Hide tooltip when mouse leaves
+            cell.addEventListener('mouseleave', function() {
+                // Tooltip will hide automatically via CSS
             });
             
             // Mark as initialized
