@@ -149,38 +149,66 @@
     
     // Add copy icons to product names
     function addCopyIconsToNames() {
-        // Find all name cells in the table
-        const nameCells = document.querySelectorAll('td[wire\\:key*="name"], .fi-ta-table tbody td:nth-child(2)');
+        // Find all name cells - try multiple selectors
+        const nameCells = document.querySelectorAll('.fi-ta-table tbody tr td:nth-child(2), .fi-ta-table tbody td[wire\\:key*="name"]');
         
         nameCells.forEach(function(cell) {
             // Skip if already processed
             if (cell.dataset.copyProcessed === 'true') return;
             
-            // Find the text content (name)
-            const link = cell.querySelector('a');
-            const textNode = link || cell;
-            const productName = textNode.textContent?.trim() || '';
+            // Find the link with name
+            const link = cell.querySelector('a[href*="/edit"]');
+            if (!link) return;
             
+            // Get product name from link text
+            const productName = link.textContent?.trim() || '';
             if (!productName || productName === '') return;
             
             // Check if icon already exists
             if (cell.querySelector('.copy-name-icon')) return;
             
-            // Create icon
+            // Create icon wrapper
+            const iconWrapper = document.createElement('span');
+            iconWrapper.className = 'copy-name-icon-wrapper';
+            
+            // Create SVG icon (Heroicon clipboard outline style)
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('fill', 'none');
+            svg.setAttribute('viewBox', '0 0 24 24');
+            svg.setAttribute('stroke-width', '2');
+            svg.setAttribute('stroke', 'currentColor');
+            svg.classList.add('w-4', 'h-4');
+            
+            // Path for clipboard outline icon
+            const path1 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path1.setAttribute('stroke-linecap', 'round');
+            path1.setAttribute('stroke-linejoin', 'round');
+            path1.setAttribute('d', 'M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184');
+            
+            svg.appendChild(path1);
+            
+            // Create icon span
             const icon = document.createElement('span');
             icon.className = 'copy-name-icon';
             icon.setAttribute('data-name', productName);
             icon.setAttribute('title', 'Кликните чтобы скопировать');
-            icon.textContent = '📋';
-            icon.style.cssText = 'cursor: pointer; margin-left: 5px; opacity: 0.6; transition: opacity 0.2s; display: inline-flex; align-items: center; vertical-align: middle; user-select: none;';
+            icon.appendChild(svg);
             
-            // Add icon after the text
-            if (link && link.lastChild) {
-                link.appendChild(document.createTextNode(' '));
-                link.appendChild(icon);
+            iconWrapper.appendChild(icon);
+            
+            // Insert icon right after the link text (inside the link, after text)
+            const textNodes = Array.from(link.childNodes).filter(node => node.nodeType === Node.TEXT_NODE);
+            if (textNodes.length > 0) {
+                // Insert space and icon after last text node
+                const lastTextNode = textNodes[textNodes.length - 1];
+                const space = document.createTextNode('\u00A0'); // Non-breaking space
+                link.insertBefore(space, lastTextNode.nextSibling);
+                link.insertBefore(iconWrapper, space.nextSibling);
             } else {
-                cell.appendChild(document.createTextNode(' '));
-                cell.appendChild(icon);
+                // If no text nodes, append to link
+                const space = document.createTextNode('\u00A0');
+                link.appendChild(space);
+                link.appendChild(iconWrapper);
             }
             
             cell.dataset.copyProcessed = 'true';
@@ -193,14 +221,17 @@
         addCopyIconsToNames();
         
         document.addEventListener('click', function(e) {
+            // Check if click is on icon or SVG inside
             const copyIcon = e.target.closest('.copy-name-icon');
             if (!copyIcon) return;
             
-            const productName = copyIcon.getAttribute('data-name');
-            if (!productName) return;
-            
+            // Prevent navigation
             e.preventDefault();
             e.stopPropagation();
+            e.stopImmediatePropagation();
+            
+            const productName = copyIcon.getAttribute('data-name');
+            if (!productName) return;
             
             // Find the row for feedback
             const row = copyIcon.closest('tr');
@@ -219,7 +250,9 @@
                 // Fallback for older browsers
                 fallbackCopyTextToClipboard(productName, copyIcon, row);
             }
-        });
+            
+            return false;
+        }, true); // Use capture phase to catch before link navigation
     }
     
     // Show copy feedback

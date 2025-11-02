@@ -99,34 +99,38 @@
     }
     
     /* Copy name functionality styles */
-    .copy-name-text {
-        cursor: pointer;
-        transition: color 0.2s ease;
-    }
-    
-    .copy-name-text:hover {
-        color: #fbbf24;
-    }
-    
     .copy-name-icon {
         cursor: pointer;
-        margin-left: 5px;
-        opacity: 0.6;
-        transition: opacity 0.2s ease, transform 0.2s ease;
+        margin-left: 4px;
         display: inline-flex;
         align-items: center;
         vertical-align: middle;
         user-select: none;
+        color: #fbbf24;
+        opacity: 0.7;
+        transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease;
+        padding: 2px;
+        border-radius: 4px;
     }
     
     .copy-name-icon:hover {
         opacity: 1;
         transform: scale(1.1);
+        color: #f59e0b;
+        background-color: rgba(251, 191, 36, 0.1);
     }
     
-    .copy-name-text:hover + .copy-name-icon,
-    .copy-name-icon:hover {
-        opacity: 1;
+    .copy-name-icon svg {
+        width: 16px;
+        height: 16px;
+        stroke-width: 2;
+    }
+    
+    /* Prevent link navigation when clicking icon */
+    .copy-name-icon-wrapper {
+        display: inline-flex;
+        align-items: center;
+        vertical-align: middle;
     }
 </style>
 
