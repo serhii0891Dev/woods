@@ -332,19 +332,11 @@ class OldProductResource extends Resource
                     ->limit(50)
                     ->tooltip(function (Tables\Columns\TextColumn $column): ?string {
                         $state = $column->getState();
-                        if (strlen($state) <= 50) {
+                        if (!$state || strlen($state) <= 50) {
                             return null;
                         }
                         return $state;
-                    })
-                    ->formatStateUsing(function ($state) {
-                        if (empty($state)) {
-                            return '';
-                        }
-                        $encodedName = htmlspecialchars($state, ENT_QUOTES, 'UTF-8');
-                        return '<span class="copy-name-text" data-name="' . $encodedName . '" title="Кликните чтобы скопировать">' . $encodedName . '</span> <span class="copy-name-icon" data-name="' . $encodedName . '" title="Кликните чтобы скопировать">📋</span>';
-                    })
-                    ->html(),
+                    }),
                 
                 Tables\Columns\TextColumn::make('model')
                     ->label('Артикул')
