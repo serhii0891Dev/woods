@@ -94,11 +94,11 @@ class AdminPanelProvider extends PanelProvider
             ->databaseNotificationsPolling(false)
             ->renderHook(
                 'panels::head.end',
-                fn () => '<link rel="stylesheet" href="' . asset('css/fancybox.css') . '">'
+                fn () => view('filament.hooks.styles')
             )
             ->renderHook(
                 'panels::body.end',
-                fn () => '<script src="' . asset('js/fancybox.umd.js') . '"></script>'
+                fn () => view('filament.hooks.scripts')
             )
             ->spa();
     }
