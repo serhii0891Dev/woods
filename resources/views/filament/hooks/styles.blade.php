@@ -94,8 +94,8 @@
     
     /* Add vertical padding to product rows */
     .fi-ta-table tbody tr td {
-        padding-top: 15px !important;
-        padding-bottom: 15px !important;
+        padding-top: 5px !important;
+        padding-bottom: 5px !important;
     }
     
     /* Copy name functionality styles */
