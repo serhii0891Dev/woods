@@ -214,9 +214,70 @@
         });
     }
     
+    // Copy functionality - separate handler for copy icon clicks
+    function handleCopyIconClick(e) {
+        // Check if click is on copy icon or inside it (SVG, path, etc.)
+        let copyIcon = e.target.closest('.copy-name-icon');
+        
+        // If not found, try to find via wrapper
+        if (!copyIcon) {
+            const wrapper = e.target.closest('.copy-name-icon-wrapper');
+            if (wrapper) {
+                copyIcon = wrapper.querySelector('.copy-name-icon');
+            }
+        }
+        
+        // If still not found, check if click is on SVG/path inside icon
+        if (!copyIcon) {
+            const svg = e.target.closest('svg');
+            if (svg) {
+                copyIcon = svg.closest('.copy-name-icon');
+            }
+        }
+        
+        if (!copyIcon) return false;
+        
+        // Prevent navigation
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        
+        const productName = copyIcon.getAttribute('data-name');
+        if (!productName) {
+            console.error('Product name not found on copy icon');
+            return false;
+        }
+        
+        // Copy to clipboard
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(productName).then(function() {
+                const row = copyIcon.closest('tr');
+                showCopyFeedback(copyIcon, row);
+            }).catch(function(err) {
+                console.error('Failed to copy: ', err);
+                const row = copyIcon.closest('tr');
+                fallbackCopyTextToClipboard(productName, copyIcon, row);
+            });
+        } else {
+            const row = copyIcon.closest('tr');
+            fallbackCopyTextToClipboard(productName, copyIcon, row);
+        }
+        
+        return false;
+    }
+    
     // Prevent navigation for photo and name columns
     function preventNavigationForPhotoAndName() {
+        // Handle copy icon clicks first
+        document.addEventListener('click', handleCopyIconClick, true);
+        
+        // Then handle other clicks in photo/name columns
         document.addEventListener('click', function(e) {
+            // Skip if this is a copy icon click (already handled)
+            if (e.target.closest('.copy-name-icon') || e.target.closest('.copy-name-icon-wrapper')) {
+                return;
+            }
+            
             // Check if click is in first column (photo) or second column (name)
             const cell = e.target.closest('td');
             if (!cell) return;
@@ -230,34 +291,9 @@
             
             // If click is on first column (photo) or second column (name) - prevent navigation
             if (cellIndex === 0 || cellIndex === 1) {
-                // Check if click is on copy icon - handle separately
-                const copyIcon = e.target.closest('.copy-name-icon');
-                if (copyIcon) {
-                    // Prevent navigation
-                    e.preventDefault();
-                    e.stopPropagation();
-                    e.stopImmediatePropagation();
-                    
-                    const productName = copyIcon.getAttribute('data-name');
-                    if (productName) {
-                        // Copy to clipboard
-                        if (navigator.clipboard && navigator.clipboard.writeText) {
-                            navigator.clipboard.writeText(productName).then(function() {
-                                showCopyFeedback(copyIcon, row);
-                            }).catch(function(err) {
-                                console.error('Failed to copy: ', err);
-                                fallbackCopyTextToClipboard(productName, copyIcon, row);
-                            });
-                        } else {
-                            fallbackCopyTextToClipboard(productName, copyIcon, row);
-                        }
-                    }
-                    return false;
-                }
-                
-                // If click is on photo or name cell (but not on copy icon), prevent navigation
+                // If click is on photo or name cell, prevent navigation
                 const link = e.target.closest('a');
-                if (link && (cellIndex === 0 || cellIndex === 1)) {
+                if (link) {
                     e.preventDefault();
                     e.stopPropagation();
                     e.stopImmediatePropagation();
