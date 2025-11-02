@@ -52,6 +52,7 @@ class AdminPanelProvider extends PanelProvider
                 'primary' => Color::Amber,
             ])
             ->resources([
+                OldProductResource::class, // Первым чтобы был в самом верху сайдбара
                 ArticleResource::class,
                 BlogResource::class,
                 BookingManagerResource::class,
@@ -61,7 +62,6 @@ class AdminPanelProvider extends PanelProvider
                 DutyScheduleResource::class,
                 ManagerResource::class,
                 MaterialResource::class,
-                OldProductResource::class,
                 PageResource::class,
                 PopupResource::class,
                 PortfolioResource::class,
