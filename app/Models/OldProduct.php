@@ -89,6 +89,10 @@ class OldProduct extends Model
         $baseUrl = rtrim(config('app.url'), '/');
         $images = array_map(function($img) use ($baseUrl) {
             if (!str_starts_with($img, 'http')) {
+                // Убеждаемся что путь начинается со слеша
+                if (!str_starts_with($img, '/')) {
+                    $img = '/' . $img;
+                }
                 $img = $baseUrl . $img;
             }
             return $img;
@@ -103,6 +107,10 @@ class OldProduct extends Model
         $avatar = $this->avatar;
         
         if ($avatar && !str_starts_with($avatar, 'http')) {
+            // Убеждаемся что путь начинается со слеша
+            if (!str_starts_with($avatar, '/')) {
+                $avatar = '/' . $avatar;
+            }
             $avatar = $baseUrl . $avatar;
         }
         
@@ -111,6 +119,10 @@ class OldProduct extends Model
             if ($images && count($images) > 0) {
                 $avatar = $images[0];
                 if (!str_starts_with($avatar, 'http')) {
+                    // Убеждаемся что путь начинается со слеша
+                    if (!str_starts_with($avatar, '/')) {
+                        $avatar = '/' . $avatar;
+                    }
                     $avatar = $baseUrl . $avatar;
                 }
             }
