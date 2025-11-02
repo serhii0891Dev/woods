@@ -118,7 +118,7 @@ return [
             'url' => env('PROD_DB_URL'),
             'host' => env('PROD_DB_HOST', '85.198.119.37'),
             'port' => env('PROD_DB_PORT', '3306'),
-            'database' => env('PROD_DB_DATABASE', 'new_woodstre'),
+            'database' => env('PROD_DB_DATABASE', 'new_woodstream'),
             'username' => env('PROD_DB_USERNAME', 'new_woodstre'),
             'password' => env('PROD_DB_PASSWORD', 'yHQhKKgWh8QbRcXk'),
             'unix_socket' => env('PROD_DB_SOCKET', ''),
