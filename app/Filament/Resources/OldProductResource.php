@@ -336,7 +336,12 @@ class OldProductResource extends Resource
                             return null;
                         }
                         return $state;
-                    }),
+                    })
+                    ->formatStateUsing(function ($state) {
+                        $encodedName = htmlspecialchars($state, ENT_QUOTES, 'UTF-8');
+                        return '<span class="copy-name-text" data-name="' . $encodedName . '" title="Кликните чтобы скопировать">' . $encodedName . '</span> <span class="copy-name-icon" data-name="' . $encodedName . '" title="Кликните чтобы скопировать">📋</span>';
+                    })
+                    ->html(),
                 
                 Tables\Columns\TextColumn::make('model')
                     ->label('Артикул')

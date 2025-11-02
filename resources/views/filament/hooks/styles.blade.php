@@ -91,5 +91,42 @@
     .fi-ta-table {
         position: relative;
     }
+    
+    /* Add vertical padding to product rows */
+    .fi-ta-table tbody tr td {
+        padding-top: 15px !important;
+        padding-bottom: 15px !important;
+    }
+    
+    /* Copy name functionality styles */
+    .copy-name-text {
+        cursor: pointer;
+        transition: color 0.2s ease;
+    }
+    
+    .copy-name-text:hover {
+        color: #fbbf24;
+    }
+    
+    .copy-name-icon {
+        cursor: pointer;
+        margin-left: 5px;
+        opacity: 0.6;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        vertical-align: middle;
+        user-select: none;
+    }
+    
+    .copy-name-icon:hover {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+    
+    .copy-name-text:hover + .copy-name-icon,
+    .copy-name-icon:hover {
+        opacity: 1;
+    }
 </style>
 

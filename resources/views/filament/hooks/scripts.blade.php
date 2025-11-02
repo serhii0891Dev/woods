@@ -140,6 +140,103 @@
         childList: true,
         subtree: true
     });
+    
+    // Copy product name to clipboard functionality
+    function initCopyName() {
+        document.addEventListener('click', function(e) {
+            const copyElement = e.target.closest('.copy-name-icon') || e.target.closest('.copy-name-text');
+            if (!copyElement) return;
+            
+            const productName = copyElement.getAttribute('data-name');
+            if (!productName) return;
+            
+            e.preventDefault();
+            e.stopPropagation();
+            
+            // Find the icon element for feedback
+            const row = copyElement.closest('tr') || copyElement.closest('td');
+            const icon = row ? row.querySelector('.copy-name-icon') : copyElement;
+            
+            // Copy to clipboard
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(productName).then(function() {
+                    // Show feedback
+                    showCopyFeedback(icon, row);
+                }).catch(function(err) {
+                    console.error('Failed to copy: ', err);
+                    // Fallback for older browsers
+                    fallbackCopyTextToClipboard(productName, icon, row);
+                });
+            } else {
+                // Fallback for older browsers
+                fallbackCopyTextToClipboard(productName, icon, row);
+            }
+        });
+    }
+    
+    // Show copy feedback
+    function showCopyFeedback(icon, row) {
+        if (!icon) return;
+        
+        const originalOpacity = icon.style.opacity;
+        const originalText = icon.textContent;
+        icon.style.opacity = '1';
+        icon.textContent = '✓';
+        icon.style.color = '#10b981';
+        
+        // Also highlight the text
+        if (row) {
+            const textElement = row.querySelector('.copy-name-text');
+            if (textElement) {
+                const originalColor = textElement.style.color;
+                textElement.style.color = '#10b981';
+                textElement.style.transition = 'color 0.3s ease';
+                
+                setTimeout(function() {
+                    textElement.style.color = originalColor;
+                }, 1500);
+            }
+        }
+        
+        setTimeout(function() {
+            icon.textContent = originalText;
+            icon.style.opacity = originalOpacity;
+            icon.style.color = '';
+        }, 1500);
+    }
+    
+    // Fallback copy method
+    function fallbackCopyTextToClipboard(text, icon, row) {
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-999999px';
+        textArea.style.top = '-999999px';
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        
+        try {
+            const successful = document.execCommand('copy');
+            if (successful) {
+                showCopyFeedback(icon, row);
+            }
+        } catch (err) {
+            console.error('Fallback copy failed: ', err);
+        }
+        
+        document.body.removeChild(textArea);
+    }
+    
+    // Initialize copy functionality
+    initCopyName();
+    
+    // Re-initialize when Livewire updates
+    if (window.Livewire) {
+        Livewire.hook('morph.updated', () => {
+            // Copy functionality is event-based, no need to re-init
+        });
+    }
 })();
 </script>
 
