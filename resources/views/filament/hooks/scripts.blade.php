@@ -315,30 +315,42 @@
     function showCopyFeedback(icon, row) {
         if (!icon) return;
         
-        const originalOpacity = icon.style.opacity;
-        const originalText = icon.textContent;
+        // Save original icon content (SVG HTML)
+        const originalHTML = icon.innerHTML;
+        const originalOpacity = icon.style.opacity || '';
+        const originalColor = icon.style.color || '';
+        
+        // Create checkmark SVG
+        const checkmarkSVG = `
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4" style="color: #10b981;">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path>
+            </svg>
+        `;
+        
+        // Replace icon with checkmark
+        icon.innerHTML = checkmarkSVG;
         icon.style.opacity = '1';
-        icon.textContent = '✓';
         icon.style.color = '#10b981';
         
         // Also highlight the text
         if (row) {
             const textElement = row.querySelector('.copy-name-text');
             if (textElement) {
-                const originalColor = textElement.style.color;
+                const originalTextColor = textElement.style.color;
                 textElement.style.color = '#10b981';
                 textElement.style.transition = 'color 0.3s ease';
                 
                 setTimeout(function() {
-                    textElement.style.color = originalColor;
+                    textElement.style.color = originalTextColor;
                 }, 1500);
             }
         }
         
+        // Restore original icon after delay
         setTimeout(function() {
-            icon.textContent = originalText;
+            icon.innerHTML = originalHTML;
             icon.style.opacity = originalOpacity;
-            icon.style.color = '';
+            icon.style.color = originalColor;
         }, 1500);
     }
     
