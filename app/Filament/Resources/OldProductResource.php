@@ -426,15 +426,10 @@ class OldProductResource extends Resource
                 Tables\Columns\TextColumn::make('arrived_at')
                     ->label('Дата поступления')
                     ->sortable()
-                    ->formatStateUsing(function ($state, $record) {
-                        if ($record && $record->arrived_at) {
-                            return $record->arrived_at->format('d.m.Y');
-                        }
-                        if ($record && $record->created_at) {
-                            return $record->created_at->format('d.m.Y');
-                        }
-                        return '—';
+                    ->state(function ($record) {
+                        return $record->arrived_at ?? $record->created_at;
                     })
+                    ->date('d.m.Y')
                     ->placeholder('—'),
                 
                 Tables\Columns\TextColumn::make('created_at')
