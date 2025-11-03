@@ -13,19 +13,15 @@ if [ ! -f "$BACKUP_FILE" ]; then
     exit 1
 fi
 
-if [ "$APP_ENV" = "local" ]; then
-    DB_NAME="${DB_DATABASE:-new_woodstre}"
-    DB_HOST="${DB_HOST:-127.0.0.1}"
-    DB_PORT="${DB_PORT:-3306}"
-    DB_USER="${DB_USERNAME:-new_woodstre}"
-    DB_PASS="${DB_PASSWORD:-yHQhKKgWh8QbRcXk}"
-else
-    DB_NAME="${PROD_DB_DATABASE:-new_woodstream}"
-    DB_HOST="${PROD_DB_HOST:-85.198.119.37}"
-    DB_PORT="${PROD_DB_PORT:-3306}"
-    DB_USER="${PROD_DB_USERNAME:-new_woodstre}"
-    DB_PASS="${PROD_DB_PASSWORD:-yHQhKKgWh8QbRcXk}"
+if [ -f .env ]; then
+    export $(grep -v '^#' .env | grep -v '^$' | xargs)
 fi
+
+DB_NAME="${PROD_DB_DATABASE:-new_woodstream}"
+DB_HOST="${PROD_DB_HOST:-85.198.119.37}"
+DB_PORT="${PROD_DB_PORT:-3306}"
+DB_USER="${PROD_DB_USERNAME:-new_woodstre}"
+DB_PASS="${PROD_DB_PASSWORD:-yHQhKKgWh8QbRcXk}"
 
 echo "⚠ WARNING: This will overwrite production database: $DB_NAME"
 echo "Backup file: $BACKUP_FILE"
