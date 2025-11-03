@@ -20,7 +20,7 @@ class BlogResource extends Resource
     protected static ?string $slug = 'blogs';
 
     protected static ?string $navigationIcon = 'heroicon-o-document-text';
-    protected static ?string $navigationLabel = 'Статьи';
+    protected static ?string $navigationLabel = 'Блог';
     protected static ?string $modelLabel = 'Статья';
     protected static ?string $pluralModelLabel = 'Статьи';
 
