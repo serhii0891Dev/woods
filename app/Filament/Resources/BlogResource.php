@@ -204,7 +204,7 @@ class BlogResource extends Resource
     {
         return parent::getEloquentQuery()
             ->where('type', 'article')
-            ->select(['id','name','header','slug','image','text','content','tags','type','status','order','created_at']);
+            ->select(['id','name','slug','image','text','tags','type','status','order','created_at']);
     }
 
     public static function getRelations(): array

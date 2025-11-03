@@ -58,7 +58,7 @@
             @endif
 
             <div class="blog-article__content">
-                {!! nl2br(e($blog->text)) !!}
+                {!! $blog->text !!}
             </div>
         </article>
 
