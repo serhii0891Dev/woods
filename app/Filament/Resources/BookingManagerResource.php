@@ -19,15 +19,13 @@ class BookingManagerResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-user-group';
     
-    protected static ?string $navigationLabel = 'Бронирщики';
+    protected static ?string $navigationLabel = 'Бронщики';
     
-    protected static ?string $modelLabel = 'Бронирщик';
+    protected static ?string $modelLabel = 'Бронщик';
     
-    protected static ?string $pluralModelLabel = 'Бронирщики';
+    protected static ?string $pluralModelLabel = 'Бронщики';
     
-    protected static ?int $navigationSort = 11;
-    
-    protected static ?string $navigationGroup = 'Управление';
+    protected static ?int $navigationSort = -998;
 
     public static function form(Form $form): Form
     {
@@ -157,7 +155,7 @@ class BookingManagerResource extends Resource
 
     public static function getEloquentQuery(): Builder
     {
-        return parent::getEloquentQuery();
+        return parent::getEloquentQuery()->where('is_active', true);
     }
 
     public static function getPages(): array
