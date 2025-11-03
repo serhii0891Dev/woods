@@ -427,7 +427,15 @@ class OldProductResource extends Resource
                     ->label('Дата поступления')
                     ->date('d.m.Y')
                     ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                    ->formatStateUsing(function ($state, $record) {
+                        if ($state) {
+                            return \Carbon\Carbon::parse($state)->format('d.m.Y');
+                        }
+                        if ($record->created_at) {
+                            return $record->created_at->format('d.m.Y');
+                        }
+                        return '—';
+                    }),
                 
                 Tables\Columns\TextColumn::make('created_at')
                     ->label('Создан')
