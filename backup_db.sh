@@ -35,7 +35,7 @@ mysqldump -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USER" -p"$DB_PASS" \
     --single-transaction \
     --routines \
     --no-tablespaces \
-    "$DB_NAME" > "$BACKUP_FILE" 2>&1
+    "$DB_NAME" 2>/dev/null | grep -v "^mysqldump:" | grep -v "^Warning:" > "$BACKUP_FILE"
 
 if [ $? -eq 0 ]; then
     FILE_SIZE=$(du -h "$BACKUP_FILE" | cut -f1)

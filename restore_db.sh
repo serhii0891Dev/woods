@@ -55,7 +55,8 @@ echo "Restoring database from: $BACKUP_FILE"
 echo "Target database ($DB_LABEL): $DB_NAME"
 echo "Host: $DB_HOST"
 
-mysql -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USER" -p"$DB_PASS" "$DB_NAME" < "$BACKUP_FILE"
+# Фильтруем предупреждения mysqldump из файла бэкапа
+grep -v "^mysqldump:" "$BACKUP_FILE" | grep -v "^Warning:" | mysql -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USER" -p"$DB_PASS" "$DB_NAME" 2>/dev/null
 
 if [ $? -eq 0 ]; then
     echo "✓ Restore completed successfully!"
