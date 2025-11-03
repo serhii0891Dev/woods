@@ -23,6 +23,7 @@ class PortfolioResource extends Resource
     protected static ?string $navigationLabel = 'Портфолио';
     protected static ?string $modelLabel = 'Работа';
     protected static ?string $pluralModelLabel = 'Портфолио';
+    protected static ?string $navigationGroup = 'Контент';
 
     public static function form(Form $form): Form
     {

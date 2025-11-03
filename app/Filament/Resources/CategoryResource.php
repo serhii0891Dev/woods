@@ -23,6 +23,7 @@ class CategoryResource extends Resource
     protected static ?string $navigationLabel = 'Категории';
     protected static ?string $modelLabel = 'Категория';
     protected static ?string $pluralModelLabel = 'Категории';
+    protected static ?string $navigationGroup = 'Справочники';
 
     public static function form(Form $form): Form
     {

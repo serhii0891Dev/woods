@@ -23,6 +23,7 @@ class ReviewResource extends Resource
     protected static ?string $navigationLabel = 'Отзывы';
     protected static ?string $modelLabel = 'Отзыв';
     protected static ?string $pluralModelLabel = 'Отзывы';
+    protected static ?string $navigationGroup = 'Контент';
 
     public static function form(Form $form): Form
     {

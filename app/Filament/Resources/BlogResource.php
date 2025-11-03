@@ -23,6 +23,7 @@ class BlogResource extends Resource
     protected static ?string $navigationLabel = 'Блог';
     protected static ?string $modelLabel = 'Статья';
     protected static ?string $pluralModelLabel = 'Статьи';
+    protected static ?string $navigationGroup = 'Контент';
 
     public static function form(Form $form): Form
     {

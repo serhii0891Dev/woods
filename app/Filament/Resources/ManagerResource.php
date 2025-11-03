@@ -21,6 +21,7 @@ class ManagerResource extends Resource
     protected static ?string $navigationLabel = 'Менеджеры';
     protected static ?string $modelLabel = 'Менеджер';
     protected static ?string $pluralModelLabel = 'Менеджеры';
+    protected static ?string $navigationGroup = 'Управление';
     protected static ?int $navigationSort = 10;
 
     public static function form(Form $form): Form
