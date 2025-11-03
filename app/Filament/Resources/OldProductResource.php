@@ -425,17 +425,17 @@ class OldProductResource extends Resource
                 
                 Tables\Columns\TextColumn::make('arrived_at')
                     ->label('Дата поступления')
-                    ->date('d.m.Y')
                     ->sortable()
                     ->formatStateUsing(function ($state, $record) {
-                        if ($state) {
-                            return \Carbon\Carbon::parse($state)->format('d.m.Y');
+                        if ($record && $record->arrived_at) {
+                            return $record->arrived_at->format('d.m.Y');
                         }
-                        if ($record->created_at) {
+                        if ($record && $record->created_at) {
                             return $record->created_at->format('d.m.Y');
                         }
                         return '—';
-                    }),
+                    })
+                    ->placeholder('—'),
                 
                 Tables\Columns\TextColumn::make('created_at')
                     ->label('Создан')
