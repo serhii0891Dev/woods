@@ -42,6 +42,14 @@ class OldProductResource extends Resource
                             ->label('Название')
                             ->required()
                             ->maxLength(255)
+                            ->live(onBlur: true)
+                            ->afterStateUpdated(function ($state, callable $set, callable $get) {
+                                // Автогенерируем slug если он пустой
+                                if (empty($get('slug')) && !empty($state)) {
+                                    $slug = \Str::slug($state);
+                                    $set('slug', $slug);
+                                }
+                            })
                             ->columnSpan(2),
                         
                         Forms\Components\TextInput::make('model')
@@ -49,8 +57,9 @@ class OldProductResource extends Resource
                             ->maxLength(255),
                         
                         Forms\Components\TextInput::make('slug')
-                            ->label('URL')
-                            ->maxLength(255),
+                            ->label('URL (slug)')
+                            ->maxLength(255)
+                            ->helperText('Автоматически генерируется из названия, можно изменить вручную'),
                         
                         Forms\Components\RichEditor::make('description')
                             ->label('Описание')

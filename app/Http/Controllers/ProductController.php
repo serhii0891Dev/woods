@@ -8,13 +8,19 @@ use App\Models\OldProduct;
 
 class ProductController extends Controller
 {
-    public function show($slug)
+    public function show($id, $slug = null)
     {
-        \Log::info('ProductController: Попытка загрузить товар ID: ' . $slug);
+        \Log::info('ProductController: Попытка загрузить товар ID: ' . $id . ', slug: ' . $slug);
         try {
-            $product = OldProduct::where('id', $slug)
+            $product = OldProduct::where('id', $id)
                 ->with(['categories', 'city', 'country', 'styles', 'materials'])
                 ->firstOrFail();
+            
+            // Если slug не передан или не совпадает, редиректим на правильный URL
+            $productSlug = $product->slug ?: \Str::slug($product->name);
+            if ($slug !== $productSlug) {
+                return redirect()->route('product.show', ['id' => $product->id, 'slug' => $productSlug], 301);
+            }
             
             \Log::info('ProductController: Товар найден в продакшн БД: ' . $product->name);
 

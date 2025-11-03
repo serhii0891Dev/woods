@@ -179,9 +179,15 @@ class CreateOldProduct extends CreateRecord
             }
         }
 
+        // Генерируем slug если он пустой
+        if (empty($data['slug']) && !empty($data['name'])) {
+            $data['slug'] = \Str::slug($data['name']);
+        }
+        
         \Log::info('=== КОНЕЦ mutateFormDataBeforeCreate ===');
         \Log::info('Final avatar:', ['avatar' => $data['avatar'] ?? 'NULL']);
         \Log::info('Final images:', ['images' => $data['images'] ?? 'NULL']);
+        \Log::info('Final slug:', ['slug' => $data['slug'] ?? 'NULL']);
 
         return $data;
     }

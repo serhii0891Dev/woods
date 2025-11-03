@@ -143,6 +143,21 @@ class EditOldProduct extends EditRecord
         $data['images'] = json_encode($currentImages);
         
         \Log::info('ИТОГОВЫЙ data[images] для сохранения:', ['images' => $data['images']]);
+        
+        // Генерируем slug если он пустой
+        if (empty($data['slug']) && !empty($data['name'])) {
+            $data['slug'] = \Str::slug($data['name']);
+            
+            // Проверяем уникальность slug
+            $exists = \App\Models\OldProduct::where('slug', $data['slug'])
+                ->where('id', '!=', $this->record->id)
+                ->exists();
+            
+            if ($exists) {
+                $data['slug'] = $data['slug'] . '-' . $this->record->id;
+            }
+        }
+        
         \Log::info('=== КОНЕЦ mutateFormDataBeforeSave ===');
 
         return $data;

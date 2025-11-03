@@ -141,4 +141,34 @@ class OldProduct extends Model
     {
         return $this->main_image;
     }
+
+    /**
+     * Генерирует slug из названия товара
+     */
+    public function generateSlug()
+    {
+        if (empty($this->slug) && !empty($this->name)) {
+            $this->slug = \Str::slug($this->name);
+            
+            // Если slug уже существует, добавляем ID
+            $exists = static::where('slug', $this->slug)
+                ->where('id', '!=', $this->id)
+                ->exists();
+            
+            if ($exists) {
+                $this->slug = $this->slug . '-' . $this->id;
+            }
+        }
+        
+        return $this->slug;
+    }
+
+    /**
+     * Получить URL для товара
+     */
+    public function getUrlAttribute()
+    {
+        $slug = $this->slug ?: $this->generateSlug();
+        return route('product.show', ['id' => $this->id, 'slug' => $slug]);
+    }
 }

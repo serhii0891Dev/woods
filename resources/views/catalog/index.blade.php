@@ -232,7 +232,7 @@
                         @if($product->special > 0)
                         <span class="catalog-product__discount">Спец. цена</span>
                         @endif
-                        <a href="{{ route('product.show', $product->id) }}" class="catalog-product__image {{ $product->availability == 5 ? 'catalog-product__image--sold' : '' }}">
+                        <a href="{{ $product->url }}" class="catalog-product__image {{ $product->availability == 5 ? 'catalog-product__image--sold' : '' }}">
                             <img src="{{ $product->main_image }}" alt="{{ $product->name }}">
                         </a>
                         <div class="catalog-product__content">

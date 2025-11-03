@@ -64,7 +64,7 @@ class SearchController extends Controller
                     'code' => $product->model ?: '',
                     'price' => number_format($price, 0, ',', ' ') . ' ₽',
                     'status' => $statusText,
-                    'url' => route('product.show', $product->id),
+                    'url' => $product->url,
                     'image' => $product->main_image ?? null,
                 ];
             });

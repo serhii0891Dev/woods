@@ -264,7 +264,7 @@
                     @foreach($similarProducts as $similar)
                         <div class="swiper-slide">
                             <div class="similar-item">
-                                <a href="{{ route('product.show', $similar->id) }}" class="similar-item__image">
+                                <a href="{{ $similar->url }}" class="similar-item__image">
                                     <img src="{{ $similar->main_image }}" alt="{{ $similar->name }}">
                                 </a>
                                 <div class="similar-item__content">
@@ -316,7 +316,7 @@
         <h2 class="section-title">Новинки недели</h2>
         <div class="weekly-grid">
             @foreach($weeklyProducts as $weekly)
-                <a href="{{ route('product.show', $weekly->id) }}" class="weekly-product">
+                <a href="{{ $weekly->url }}" class="weekly-product">
                     <div class="weekly-product__image">
                         <img src="{{ $weekly->main_image }}" alt="{{ $weekly->name }}">
                     </div>

@@ -35,7 +35,17 @@ Route::get('/about', [AboutController::class, 'index'])->name('about');
 Route::get('/antique', [AntiqueController::class, 'index'])->name('antique');
 Route::get('/blog', [BlogController::class, 'index'])->name('blog');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
-Route::get('/product/{id}', [ProductController::class, 'show'])->name('product.show');
+// Старый формат - редирект на новый
+Route::get('/product/{id}', function($id) {
+    $product = \App\Models\OldProduct::find($id);
+    if ($product) {
+        $slug = $product->slug ?: \Str::slug($product->name);
+        return redirect()->route('product.show', ['id' => $product->id, 'slug' => $slug], 301);
+    }
+    abort(404);
+});
+
+Route::get('/shop/{id}/{slug}', [ProductController::class, 'show'])->name('product.show');
 Route::get('/catalog', [CatalogController::class, 'index'])->name('catalog');
 Route::get('/catalog/{categorySlug}', [CatalogController::class, 'index'])->name('catalog.category');
 Route::get('/contacts', [ContactsController::class, 'index'])->name('contacts');
