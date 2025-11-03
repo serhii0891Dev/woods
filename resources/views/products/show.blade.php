@@ -121,13 +121,19 @@
                             <span class="product-details__value">{{ $product->century }}</span>
                         </div>
                     @endif
-                    @if($product->arrived_at)
-                        <div class="product-details__item">
-                            <span class="product-details__title">Дата поступления:</span>
-                            <span class="product-details__line"></span>
-                            <span class="product-details__value">{{ $product->arrived_at->format('d.m.Y') }}</span>
-                        </div>
-                    @endif
+                    <div class="product-details__item">
+                        <span class="product-details__title">Дата поступления:</span>
+                        <span class="product-details__line"></span>
+                        <span class="product-details__value">
+                            @if($product->arrived_at)
+                                {{ $product->arrived_at->format('d.m.Y') }}
+                            @elseif($product->created_at)
+                                {{ $product->created_at->format('d.m.Y') }}
+                            @else
+                                —
+                            @endif
+                        </span>
+                    </div>
                 </div>
             </div>
 
