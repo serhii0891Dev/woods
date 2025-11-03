@@ -20,6 +20,11 @@ class ArticleResource extends Resource
     protected static ?string $modelLabel = 'Статья';
     protected static ?string $pluralModelLabel = 'Статьи';
 
+    public static function shouldRegisterNavigation(): bool
+    {
+        return false;
+    }
+
     public static function form(Form $form): Form
     {
         return $form

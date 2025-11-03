@@ -11,6 +11,8 @@ class Blog extends Model
     protected $connection = 'production';
     
     protected $fillable = [
+        'header',
+        'content',
         'name',
         'slug',
         'text',
@@ -19,6 +21,8 @@ class Blog extends Model
         'type',
         'status',
         'order',
+        'meta_title',
+        'meta_description',
     ];
 
     protected $casts = [
@@ -58,22 +62,25 @@ class Blog extends Model
 
     public function getNameAttribute()
     {
-        return $this->getAttributes()['name'] ?? '';
+        $attrs = $this->getAttributes();
+        return $attrs['name'] ?? $attrs['header'] ?? '';
     }
 
     public function getTextAttribute()
     {
-        return $this->getAttributes()['text'] ?? '';
+        $attrs = $this->getAttributes();
+        return $attrs['text'] ?? $attrs['content'] ?? '';
     }
 
     public function getTitleAttribute()
     {
-        return $this->getAttributes()['name'] ?? '';
+        $attrs = $this->getAttributes();
+        return $attrs['name'] ?? $attrs['header'] ?? '';
     }
 
     public function getExcerptAttribute()
     {
-        $text = $this->getAttributes()['text'] ?? '';
+        $text = $this->text;
         if (!$text) {
             return '';
         }

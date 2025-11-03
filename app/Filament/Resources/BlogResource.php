@@ -28,10 +28,20 @@ class BlogResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('name')
+                Forms\Components\TextInput::make('header')
                     ->label('Заголовок')
                     ->required()
-                    ->maxLength(255),
+                    ->maxLength(255)
+                    ->afterStateUpdated(function ($state, callable $set) {
+                        if (!$state) return;
+                        $slug = \Str::slug($state);
+                        $set('slug', $slug);
+                        $set('name', $state);
+                    }),
+                Forms\Components\TextInput::make('name')
+                    ->label('Заголовок (альтернативное поле)')
+                    ->maxLength(255)
+                    ->dehydrated(false),
                 Forms\Components\TextInput::make('slug')
                     ->label('Слаг')
                     ->required()
@@ -72,7 +82,7 @@ class BlogResource extends Resource
                             }
                         }
                     }),
-                Forms\Components\RichEditor::make('text')
+                Forms\Components\RichEditor::make('content')
                     ->label('Содержание')
                     ->toolbarButtons([
                         'bold',
@@ -88,13 +98,22 @@ class BlogResource extends Resource
                         'undo',
                         'redo',
                     ])
+                    ->columnSpanFull()
+                    ->afterStateUpdated(function ($state, callable $set) {
+                        $set('text', $state);
+                    }),
+                Forms\Components\RichEditor::make('text')
+                    ->label('Содержание (альтернативное поле)')
+                    ->dehydrated(false)
                     ->columnSpanFull(),
                 Forms\Components\TextInput::make('tags')
                     ->label('Теги')
                     ->maxLength(255),
                 Forms\Components\TextInput::make('type')
                     ->label('Тип')
-                    ->maxLength(255),
+                    ->default('article')
+                    ->maxLength(255)
+                    ->required(),
                 Forms\Components\TextInput::make('order')
                     ->label('Порядок')
                     ->numeric(),
@@ -176,13 +195,22 @@ class BlogResource extends Resource
             ->poll(null)
             ->deferLoading()
             ->searchPlaceholder('Поиск по статьям')
+            ->searchable()
+            ->search([
+                'header',
+                'name',
+                'content',
+                'text',
+                'tags',
+            ])
             ->striped();
     }
 
     public static function getEloquentQuery(): Builder
     {
         return parent::getEloquentQuery()
-            ->select(['id','name','slug','image','text','tags','type','status','order','created_at']);
+            ->where('type', 'article')
+            ->select(['id','name','header','slug','image','text','content','tags','type','status','order','created_at']);
     }
 
     public static function getRelations(): array
