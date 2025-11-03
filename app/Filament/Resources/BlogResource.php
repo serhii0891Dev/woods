@@ -140,11 +140,13 @@ class BlogResource extends Resource
                     ->wrap(),
                 Tables\Columns\TextColumn::make('text')
                     ->label('Содержание')
+                    ->searchable()
                     ->limit(50)
                     ->wrap()
                     ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('tags')
                     ->label('Теги')
+                    ->searchable()
                     ->badge()
                     ->separator(',')
                     ->toggleable(isToggledHiddenByDefault: true),
@@ -195,14 +197,6 @@ class BlogResource extends Resource
             ->poll(null)
             ->deferLoading()
             ->searchPlaceholder('Поиск по статьям')
-            ->searchable()
-            ->search([
-                'header',
-                'name',
-                'content',
-                'text',
-                'tags',
-            ])
             ->striped();
     }
 

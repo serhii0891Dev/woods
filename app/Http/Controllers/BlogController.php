@@ -10,10 +10,12 @@ class BlogController extends Controller
     public function index()
     {
         $blogs = Blog::where('status', 1)
+            ->where('type', 'article')
             ->orderBy('created_at', 'desc')
             ->paginate(12);
 
         $tags = Blog::where('status', 1)
+            ->where('type', 'article')
             ->whereNotNull('tags')
             ->where('tags', '!=', '')
             ->pluck('tags')
@@ -35,9 +37,11 @@ class BlogController extends Controller
     {
         $blog = Blog::where('slug', $slug)
             ->where('status', 1)
+            ->where('type', 'article')
             ->firstOrFail();
 
         $relatedBlogs = Blog::where('status', 1)
+            ->where('type', 'article')
             ->where('id', '!=', $blog->id)
             ->orderBy('created_at', 'desc')
             ->limit(4)
