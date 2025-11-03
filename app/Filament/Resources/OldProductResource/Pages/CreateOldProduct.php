@@ -184,6 +184,15 @@ class CreateOldProduct extends CreateRecord
             $data['slug'] = \Str::slug($data['name']);
         }
         
+        // Устанавливаем online = true по умолчанию для новых товаров
+        // Если availability != 9 (не забронирован) и не продан
+        if (!isset($data['online']) || $data['online'] === null) {
+            $availability = $data['availability'] ?? 7;
+            if ($availability != 9 && $availability != 5) {
+                $data['online'] = 1;
+            }
+        }
+        
         \Log::info('=== КОНЕЦ mutateFormDataBeforeCreate ===');
         \Log::info('Final avatar:', ['avatar' => $data['avatar'] ?? 'NULL']);
         \Log::info('Final images:', ['images' => $data['images'] ?? 'NULL']);
