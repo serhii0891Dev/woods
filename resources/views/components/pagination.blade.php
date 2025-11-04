@@ -55,7 +55,7 @@
                     <img src="{{ asset('images/icons/arrow_right.svg') }}" alt="">
                 </a>
             @else
-                <span class="catalog-pagination__next catalog-pagination__next--disabled">
+                <span class="catalog-pagination__next catalog-pagination__next--disabled" style="display: none !important;">
                     Следующая
                     <img src="{{ asset('images/icons/arrow_right.svg') }}" alt="">
                 </span>

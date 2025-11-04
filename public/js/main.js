@@ -722,6 +722,43 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Product additions request buttons (mobile only)
+    const requestButtons = document.querySelectorAll('.product-additions__btn--request');
+    const modalLogin = document.querySelector('.modal-login');
+    
+    if (requestButtons.length > 0 && modalLogin) {
+        requestButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const isMobile = window.innerWidth <= 1190;
+                if (!isMobile) {
+                    return;
+                }
+                
+                const requestType = this.getAttribute('data-request-type');
+                modalLogin.classList.add('modal--show');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        const modalLoginClose = document.querySelector('.modal-login__close');
+        if (modalLoginClose) {
+            modalLoginClose.addEventListener('click', function(e) {
+                e.preventDefault();
+                modalLogin.classList.remove('modal--show');
+                document.body.style.overflow = '';
+            });
+        }
+        
+        modalLogin.addEventListener('click', function(e) {
+            if (e.target === modalLogin) {
+                modalLogin.classList.remove('modal--show');
+                document.body.style.overflow = '';
+            }
+        });
+    }
+
     // Product order form handling
     const productForm = document.querySelector('.product-form');
     if (productForm) {
