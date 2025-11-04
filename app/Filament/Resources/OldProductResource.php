@@ -362,13 +362,11 @@ class OldProductResource extends Resource
                 Tables\Columns\TextColumn::make('categories.name')
                     ->label('Категории')
                     ->badge()
-                    ->searchable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 
                 Tables\Columns\TextColumn::make('materials.name')
                     ->label('Материалы')
                     ->badge()
-                    ->searchable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 
                 Tables\Columns\TextColumn::make('price')
@@ -406,7 +404,6 @@ class OldProductResource extends Resource
                 
                 Tables\Columns\TextColumn::make('bookingManager.name')
                     ->label('Менеджер брони')
-                    ->searchable()
                     ->toggleable(isToggledHiddenByDefault: true)
                     ->placeholder('—'),
                 
@@ -418,12 +415,10 @@ class OldProductResource extends Resource
                 
                 Tables\Columns\TextColumn::make('city.name')
                     ->label('Город')
-                    ->searchable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 
                 Tables\Columns\TextColumn::make('country.name')
                     ->label('Страна')
-                    ->searchable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 
                 Tables\Columns\TextColumn::make('priority')
@@ -569,6 +564,7 @@ class OldProductResource extends Resource
     
     public static function getEloquentQuery(): Builder
     {
-        return parent::getEloquentQuery();
+        return parent::getEloquentQuery()
+            ->select('products.*');
     }
 }

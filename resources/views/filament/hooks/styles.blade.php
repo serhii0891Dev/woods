@@ -139,5 +139,39 @@
         align-items: center;
         vertical-align: middle;
     }
+    
+    /* Search input full width */
+    .fi-ta-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        width: 100%;
+    }
+    
+    .fi-ta-header-actions > div:first-child {
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: 100%;
+    }
+    
+    .fi-ta-search {
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    .fi-ta-search > div {
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    .fi-ta-search input {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    
+    .fi-ta-header-actions .fi-ta-toggle-filter,
+    .fi-ta-header-actions .fi-ta-toggle-columns {
+        flex: 0 0 auto;
+    }
 </style>
 
