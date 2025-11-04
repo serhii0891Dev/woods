@@ -531,7 +531,8 @@
         top: 0;
         width: 100%;
         height: 100vh;
-        overflow-y: scroll;
+        overflow-y: auto;
+        overflow-x: hidden;
         padding: 32px 24px;
         transition: .3s all ease;
         transform: translateY(-200%);
