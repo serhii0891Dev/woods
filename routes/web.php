@@ -37,7 +37,9 @@ Route::get('/blog', [BlogController::class, 'index'])->name('blog');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 // Старый формат - редирект на новый
 Route::get('/product/{id}', function($id) {
-    $product = \App\Models\OldProduct::where('online', true)->find($id);
+    $product = \App\Models\OldProduct::where(function($q) {
+        $q->where('online', true)->orWhereNull('online');
+    })->find($id);
     if ($product) {
         $slug = $product->slug ?: \Str::slug($product->name);
         return redirect()->route('product.show', ['id' => $product->id, 'slug' => $slug], 301);

@@ -13,7 +13,9 @@ class ProductController extends Controller
         \Log::info('ProductController: Попытка загрузить товар ID: ' . $id . ', slug: ' . $slug);
         try {
             $product = OldProduct::where('id', $id)
-                ->where('online', true)
+                ->where(function($q) {
+                    $q->where('online', true)->orWhereNull('online');
+                })
                 ->with(['categories', 'city', 'country', 'styles', 'materials'])
                 ->firstOrFail();
             
@@ -25,7 +27,9 @@ class ProductController extends Controller
             
             \Log::info('ProductController: Товар найден в продакшн БД: ' . $product->name);
 
-            $similarProducts = OldProduct::where('online', true)
+            $similarProducts = OldProduct::where(function($q) {
+                    $q->where('online', true)->orWhereNull('online');
+                })
                 ->where('availability', '!=', 9)
                 ->whereHas('categories', function($q) use ($product) {
                 $q->whereIn('categories.id', $product->categories->pluck('id'));
@@ -35,7 +39,9 @@ class ProductController extends Controller
             ->limit(8)
             ->get();
 
-            $weeklyProducts = OldProduct::where('online', true)
+            $weeklyProducts = OldProduct::where(function($q) {
+                    $q->where('online', true)->orWhereNull('online');
+                })
                 ->where('products.id', '!=', $product->id)
                 ->where('availability', '!=', 9)
                 ->orderBy('priority', 'desc')

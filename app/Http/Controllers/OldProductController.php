@@ -11,7 +11,9 @@ class OldProductController extends Controller
     public function index(Request $request)
     {
         $query = OldProduct::with(['categories', 'city', 'country', 'status'])
-            ->where('online', true)
+            ->where(function($q) {
+                $q->where('online', true)->orWhereNull('online');
+            })
             ->where('availability', '!=', 9);
 
         if ($request->has('category') && $request->category) {
@@ -44,10 +46,14 @@ class OldProductController extends Controller
 
     public function show($id)
     {
-        $product = OldProduct::where('online', true)
+        $product = OldProduct::where(function($q) {
+                $q->where('online', true)->orWhereNull('online');
+            })
             ->with(['categories', 'city', 'country', 'status'])
             ->findOrFail($id);
-        $relatedProducts = OldProduct::where('online', true)
+        $relatedProducts = OldProduct::where(function($q) {
+                $q->where('online', true)->orWhereNull('online');
+            })
             ->where('availability', '!=', 9)
             ->whereHas('categories', function($q) use ($product) {
                 $q->whereIn('id', $product->categories->pluck('id'));

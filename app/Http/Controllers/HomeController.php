@@ -10,7 +10,9 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $query = \App\Models\OldProduct::where('online', true)
+        $query = \App\Models\OldProduct::where(function($q) {
+                $q->where('online', true)->orWhereNull('online');
+            })
             ->where('availability', '!=', 9);
         
         if (\Schema::connection('production')->hasColumn('products', 'availability')) {
