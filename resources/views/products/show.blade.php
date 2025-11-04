@@ -157,24 +157,24 @@
                             @endif
                         </span>
                     </div>
-                <div class="product-price">
-                    <span class="product-price__title">Цена:</span>
-                    <span class="product-price__value">
-                        @if($product->availability == 5)
-                            <span style="color: #999;">Продано</span>
-                        @elseif($product->special > 0)
-                            {{ number_format($product->special, 0, ',', ' ') }} ₽
-                        @else
-                            {{ number_format($product->price, 0, ',', ' ') }} ₽
-                        @endif
-                    </span>
-                </div>
+                    <div class="product-price">
+                        <span class="product-price__title">Цена:</span>
+                        <span class="product-price__value">
+                            @if($product->availability == 5)
+                                <span style="color: #999;">Продано</span>
+                            @elseif($product->special > 0)
+                                {{ number_format($product->special, 0, ',', ' ') }} ₽
+                            @else
+                                {{ number_format($product->price, 0, ',', ' ') }} ₽
+                            @endif
+                        </span>
+                    </div>
                     <div class="product-inputs">
                         <label class="product-label">
                             <input type="text" placeholder="Имя" class="product-input" required pattern="[А-Яа-яЁёA-Za-z\s\-]+">
                             <span>Недопустимые символы в поле "Имя"</span>
                         </label>
-                        <input type="tel" placeholder="Телефон" class="product-input" required>
+                        <input type="tel" placeholder="Телефон" class="product-input" pattern="\+7[0-9]{10}" required>
                         <input type="email" placeholder="E-mail" class="product-input">
                         <button type="button" class="product-button">
                             Оформить заказ
@@ -213,10 +213,10 @@
                                             <rect width="16" height="16" fill="white" />
                                         </clipPath>
                                     </defs>
-                        </svg>
-                    </span>
-                    Примерные размеры
-                </div>
+                                </svg>
+                            </span>
+                            Примерные размеры
+                        </div>
                         @if($product->size)
                             <span class="product-additions__btn">{{ $product->size }}</span>
                         @else
@@ -283,13 +283,13 @@
                                             @endif
                                         </p>
                                     </div>
-                                <div class="similar-item__price">
-                                    @if($similar->availability == 5)
-                                        <span style="color: #999;">Продано</span>
-                                    @else
-                                        {{ number_format($similar->price, 0, ',', ' ') }} ₽
-                                    @endif
-                                </div>
+                                    <div class="similar-item__price">
+                                        @if($similar->availability == 5)
+                                            <span style="color: #999;">Продано</span>
+                                        @else
+                                            {{ number_format($similar->price, 0, ',', ' ') }} ₽
+                                        @endif
+                                    </div>
                                     <h3 class="similar-item__title">
                                         {{ $similar->name }}
                                     </h3>
@@ -341,13 +341,13 @@
                                 @endif
                             </p>
                         </div>
-                    <div class="weekly-product__price">
-                        @if($weekly->availability == 5)
-                            <span style="color: #999;">Продано</span>
-                        @else
-                            {{ number_format($weekly->price, 0, ',', ' ') }} ₽
-                        @endif
-                    </div>
+                        <div class="weekly-product__price">
+                            @if($weekly->availability == 5)
+                                <span style="color: #999;">Продано</span>
+                            @else
+                                {{ number_format($weekly->price, 0, ',', ' ') }} ₽
+                            @endif
+                        </div>
                         <h3 class="weekly-product__title">{{ $weekly->name }}</h3>
                     </div>
                 </a>
@@ -439,49 +439,3 @@
     чтобы оборудовать настоящие комнаты и любые пространства.
 </x-seo-text>
 @endsection
-
-@push('scripts')
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const productSwiper = new Swiper('.product-gallery .product-swiper', {
-        spaceBetween: 10,
-        pagination: {
-            el: '.product-swiper__pagination',
-            clickable: true,
-        },
-        navigation: {
-            nextEl: '.product-swiper__next',
-            prevEl: '.product-swiper__prev',
-        },
-    });
-    
-    const thumbsSwiper = new Swiper('.product-gallery .product-thumbs', {
-        spaceBetween: 10,
-        slidesPerView: 4,
-        freeMode: true,
-        watchSlidesVisibility: true,
-        watchSlidesProgress: true,
-    });
-    
-    productSwiper.controller.control = thumbsSwiper;
-    thumbsSwiper.controller.control = productSwiper;
-    
-    const similarSwiper = new Swiper('.similar-swiper .swiper', {
-        slidesPerView: 1,
-        spaceBetween: 20,
-        navigation: {
-            nextEl: '.similar-button__next',
-            prevEl: '.similar-button__prev',
-        },
-        breakpoints: {
-            768: {
-                slidesPerView: 2,
-            },
-            1024: {
-                slidesPerView: 4,
-            }
-        }
-    });
-});
-</script>
-@endpush
