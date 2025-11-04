@@ -59,6 +59,12 @@
     .header__nav-dropdown-list-new-menu:hover {
         display: block;
     }
+    @media (max-width: 1190px) {
+        .header-catalog__modal {
+            height: 105vh !important;
+            z-index: 10001;
+        }
+    }
 </style>
 <header class="header">
     <div class="container">
