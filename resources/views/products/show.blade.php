@@ -249,14 +249,15 @@
     </div>
   </section>
   
-@if($similarProducts->count() > 0)
 <style>
     .product-form {
         top: 0px !important;
         transition: border 0.3s ease, box-shadow 0.3s ease;
+        border-radius: 14px;
+        padding: 20px;
     }
     .product-form--highlight {
-        border: 1px solid #4CAF50 !important;
+        border: 2px solid #4CAF50 !important;
         animation: highlightPulse 2s ease-in-out;
         box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
     }
@@ -265,7 +266,7 @@
             box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
         }
         50% {
-            box-shadow: 0 0 0 8px rgba(76, 175, 80, 0);
+            box-shadow: 0 0 0 12px rgba(76, 175, 80, 0);
         }
         100% {
             box-shadow: 0 0 0 0 rgba(76, 175, 80, 0);
@@ -280,6 +281,8 @@
         }
     }
 </style>
+
+@if($similarProducts->count() > 0)
 <section class="similar">
     <div class="container">
         <div class="section-top">
@@ -468,5 +471,99 @@
     Если вы поклонник винтажного стиля в интерьере, то создать такую изысканную обстановку у себя
     дома или в заведении не составит труда. Ведь в нашем магазине есть комплекты и предметы мебели,
     чтобы оборудовать настоящие комнаты и любые пространства.
-</x-seo-text>
+    </x-seo-text>
+
+<script>
+(function() {
+    console.log('=== PRODUCT REQUEST BUTTONS SCRIPT LOADED ===');
+    
+    function initRequestButtons() {
+        console.log('initRequestButtons: START');
+        
+        const requestButtons = document.querySelectorAll('.product-additions__btn--request');
+        const productForm = document.querySelector('.product-form');
+        
+        console.log('Found requestButtons:', requestButtons.length);
+        console.log('Found productForm:', productForm ? 'YES' : 'NO');
+        
+        if (requestButtons.length === 0) {
+            console.error('ERROR: No request buttons found!');
+            return;
+        }
+        
+        if (!productForm) {
+            console.error('ERROR: product-form not found!');
+            return;
+        }
+        
+        requestButtons.forEach((button, index) => {
+            console.log('Setting up button', index, button);
+            
+            button.addEventListener('click', function(e) {
+                console.log('=== BUTTON CLICKED ===', index);
+                console.log('Event:', e);
+                console.log('Button:', this);
+                console.log('Window width:', window.innerWidth);
+                
+                e.preventDefault();
+                e.stopPropagation();
+                e.stopImmediatePropagation();
+                
+                const isMobile = window.innerWidth <= 1190;
+                console.log('Is mobile:', isMobile);
+                
+                if (!isMobile) {
+                    console.log('Not mobile, returning');
+                    return false;
+                }
+                
+                const requestType = this.getAttribute('data-request-type');
+                console.log('Request type:', requestType);
+                
+                console.log('Adding highlight class to form');
+                productForm.classList.add('product-form--highlight');
+                console.log('Form classes:', productForm.className);
+                
+                const formRect = productForm.getBoundingClientRect();
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                const formPosition = formRect.top + scrollTop - 100;
+                
+                console.log('Form position:', formPosition);
+                console.log('Current scroll:', scrollTop);
+                console.log('Form rect:', formRect);
+                
+                console.log('Starting scroll...');
+                window.scrollTo({
+                    top: formPosition,
+                    behavior: 'smooth'
+                });
+                
+                console.log('Scroll initiated, setting timeout to remove highlight');
+                
+                setTimeout(() => {
+                    console.log('Removing highlight class');
+                    productForm.classList.remove('product-form--highlight');
+                }, 3000);
+                
+                return false;
+            }, true);
+            
+            console.log('Button', index, 'event listener added');
+        });
+        
+        console.log('initRequestButtons: COMPLETE');
+    }
+    
+    if (document.readyState === 'loading') {
+        console.log('Document still loading, waiting for DOMContentLoaded');
+        document.addEventListener('DOMContentLoaded', initRequestButtons);
+    } else {
+        console.log('Document already loaded, running immediately');
+        initRequestButtons();
+    }
+    
+    console.log('=== SCRIPT INITIALIZATION COMPLETE ===');
+})();
+</script>
+
 @endsection
