@@ -23,6 +23,7 @@ class CatalogController extends Controller
         try {
             $category = null;
             $query = OldProduct::with(['categories', 'city', 'country', 'status', 'styles'])
+                ->where('online', true)
                 ->where('availability', '!=', 9);
 
             if ($categorySlug) {

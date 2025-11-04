@@ -20,7 +20,8 @@ class SearchController extends Controller
             $cacheKey = 'search_' . md5($query);
             
             $products = Cache::remember($cacheKey, 600, function() use ($query) {
-                $productsQuery = OldProduct::where('availability', '!=', 5)
+                $productsQuery = OldProduct::where('online', true)
+                    ->where('availability', '!=', 5)
                     ->where('availability', '!=', 9)
                     ->where(function($q) use ($query) {
                         $q->where('name', 'LIKE', "%{$query}%")
@@ -36,7 +37,8 @@ class SearchController extends Controller
                     ->get(['id', 'name', 'model', 'price', 'special', 'availability', 'avatar']);
                 
                 if ($productsQuery->isEmpty()) {
-                    $productsQuery = OldProduct::where('availability', '!=', 9)
+                    $productsQuery = OldProduct::where('online', true)
+                        ->where('availability', '!=', 9)
                         ->where(function($q) use ($query) {
                             $q->where('name', 'LIKE', "%{$query}%")
                               ->orWhere('model', 'LIKE', "%{$query}%");
@@ -98,7 +100,8 @@ class SearchController extends Controller
             return redirect()->route('catalog');
         }
         
-        $products = OldProduct::where('availability', '!=', 5)
+        $products = OldProduct::where('online', true)
+            ->where('availability', '!=', 5)
             ->where('availability', '!=', 9)
             ->where(function($q) use ($query) {
                 $q->where('name', 'LIKE', "%{$query}%")
