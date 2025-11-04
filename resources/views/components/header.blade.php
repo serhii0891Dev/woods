@@ -155,7 +155,7 @@
             </div>
         </nav>
     </div>
-    <div class="header-catalog__modal">
+    <div class="header-catalog__modal" style="top: -20px !important;">
         <section class="category">
             <div class="container">
                 <div class="header-catalog__modal-top">
