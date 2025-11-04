@@ -284,8 +284,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const forceSimilarSlideWidth = () => {
             const slides = document.querySelectorAll('.similar-swiper .swiper-slide');
+            const isMobile = window.innerWidth <= 1190;
             slides.forEach(slide => {
-                slide.style.setProperty('width', '200px', 'important');
+                if (isMobile) {
+                    slide.style.setProperty('width', '200px', 'important');
+                } else {
+                    slide.style.removeProperty('width');
+                }
             });
         };
 
@@ -295,6 +300,7 @@ document.addEventListener('DOMContentLoaded', () => {
         similarSwiper.on('resize', forceSimilarSlideWidth);
         similarSwiper.on('beforeInit', forceSimilarSlideWidth);
         similarSwiper.on('afterInit', forceSimilarSlideWidth);
+        window.addEventListener('resize', forceSimilarSlideWidth);
     }
 
     const catalogFilterOpener = document.querySelector('.catalog-filter__opener');

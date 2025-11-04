@@ -138,7 +138,7 @@
             </div>
 
                           <div class="product-action">
-                <form class="product-form" style="top: 620px !important;">
+                <form class="product-form">
                     <input type="hidden" name="product_id" id="product_id" value="{{ $product->id }}">
                     <div class="product-type">
                         <img src="{{ asset('images/icons/check-icon.svg') }}" alt="">
@@ -251,8 +251,16 @@
   
 @if($similarProducts->count() > 0)
 <style>
-    .similar-swiper .swiper-slide {
-        width: 200px !important;
+    .product-form {
+        top: 0px !important;
+    }
+    @media (max-width: 1190px) {
+        .product-form {
+            top: 620px !important;
+        }
+        .similar-swiper .swiper-slide {
+            width: 200px !important;
+        }
     }
 </style>
 <section class="similar">
