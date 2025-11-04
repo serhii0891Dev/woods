@@ -730,32 +730,20 @@ document.addEventListener('DOMContentLoaded', () => {
         requestButtons.forEach(button => {
             button.addEventListener('click', function(e) {
                 e.preventDefault();
+                e.stopPropagation();
+                e.stopImmediatePropagation();
                 
                 const isMobile = window.innerWidth <= 1190;
                 if (!isMobile) {
-                    return;
+                    return false;
                 }
                 
                 const requestType = this.getAttribute('data-request-type');
                 modalLogin.classList.add('modal--show');
                 document.body.style.overflow = 'hidden';
-            });
-        });
-        
-        const modalLoginClose = document.querySelector('.modal-login__close');
-        if (modalLoginClose) {
-            modalLoginClose.addEventListener('click', function(e) {
-                e.preventDefault();
-                modalLogin.classList.remove('modal--show');
-                document.body.style.overflow = '';
-            });
-        }
-        
-        modalLogin.addEventListener('click', function(e) {
-            if (e.target === modalLogin) {
-                modalLogin.classList.remove('modal--show');
-                document.body.style.overflow = '';
-            }
+                
+                return false;
+            }, true);
         });
     }
 

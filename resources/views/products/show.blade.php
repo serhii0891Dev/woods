@@ -221,7 +221,7 @@
                         @if($product->size)
                             <span class="product-additions__btn">{{ $product->size }}</span>
                         @else
-                            <a href="#" class="product-additions__btn product-additions__btn--request" data-request-type="size">Запросить</a>
+                            <a href="javascript:void(0);" class="product-additions__btn product-additions__btn--request" data-request-type="size">Запросить</a>
                         @endif
                     </div>
                     <div class="product-additions__item">
@@ -241,7 +241,7 @@
                             </span>
                             Дополнительные фотографии
                         </div>
-                        <a href="#" class="product-additions__btn product-additions__btn--request" data-request-type="photos">Запросить</a>
+                        <a href="javascript:void(0);" class="product-additions__btn product-additions__btn--request" data-request-type="photos">Запросить</a>
                     </div>
                 </div>
             </div>
