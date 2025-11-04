@@ -233,55 +233,63 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // product swiper
-    let productThumbs = new Swiper(".product-thumbs", {
-        spaceBetween: 10,
-        slidesPerView: 5,
-        loop: true,
-        breakpoints: {
-            1: {
-                spaceBetween: 8,
+    const productThumbsEl = document.querySelector(".product-thumbs");
+    const productSwiperEl = document.querySelector(".product-swiper");
+    
+    if (productThumbsEl && productSwiperEl) {
+        let productThumbs = new Swiper(".product-thumbs", {
+            spaceBetween: 10,
+            slidesPerView: 5,
+            loop: true,
+            breakpoints: {
+                1: {
+                    spaceBetween: 8,
+                },
+                1191: {
+                    spaceBetween: 10,
+                }
             },
-            1191: {
-                spaceBetween: 10,
-            }
-        },
-    });
-    let productSwiper = new Swiper(".product-swiper", {
-        spaceBetween: 10,
-        loop: true,
-        navigation: {
-            nextEl: ".product-swiper__next",
-            prevEl: ".product-swiper__prev",
-        },
-        pagination: {
-            el: ".product-swiper__pagination",
-            clickable: true,
-        },
-        thumbs: {
-            swiper: productThumbs,
-        },
-    });
+        });
+        let productSwiper = new Swiper(".product-swiper", {
+            spaceBetween: 10,
+            loop: true,
+            navigation: {
+                nextEl: ".product-swiper__next",
+                prevEl: ".product-swiper__prev",
+            },
+            pagination: {
+                el: ".product-swiper__pagination",
+                clickable: true,
+            },
+            thumbs: {
+                swiper: productThumbs,
+            },
+        });
+    }
 
     // similar swiper
-    const similarSwiper = new Swiper('.similar-swiper .swiper', {
-        slidesPerView: 2.5,
-        spaceBetween: 24,
-        navigation: {
-            nextEl: '.similar-button__next',
-            prevEl: '.similar-button__prev',
-        },
-        loop: true,
-        breakpoints: {
-            1: {
-                slidesPerView: 1.8,
-                spaceBetween: 12,
+    const similarSwiperEl = document.querySelector('.similar-swiper .swiper');
+    if (similarSwiperEl) {
+        const similarSwiper = new Swiper('.similar-swiper .swiper', {
+            slidesPerView: 2.5,
+            spaceBetween: 24,
+            navigation: {
+                nextEl: '.similar-button__next',
+                prevEl: '.similar-button__prev',
             },
-            1191: {
-                slidesPerView: 4,
-                spaceBetween: 29,
-            }
-        },
-    });
+            loop: true,
+            breakpoints: {
+                1: {
+                    slidesPerView: 1.8,
+                    spaceBetween: 12,
+                },
+                1191: {
+                    slidesPerView: 4,
+                    spaceBetween: 29,
+                }
+            },
+        });
+    }
 
     const catalogFilterOpener = document.querySelector('.catalog-filter__opener');
     const catalogFilter = document.querySelector('.catalog-filter');
@@ -739,7 +747,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Product order form handling
-    const productForm = document.querySelector('.product-form');
     if (productForm) {
         const productButton = productForm.querySelector('.product-button');
         const nameInput = productForm.querySelector('input[placeholder="Имя"]');

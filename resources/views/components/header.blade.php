@@ -313,7 +313,7 @@
                 <div class="header-menu__contacts-item header-menu__contacts-item--theme">
                     <span>Выбрать тему:</span>
                     <div class="header-menu__contacts-theme">
-                        <img src="{{ asset('images/icons/light.svg') }}" alt="">
+                        <img src="{{ asset('images/icons/Light.svg') }}" alt="">
                         <span>Светлая</span>
                     </div>
                 </div>
