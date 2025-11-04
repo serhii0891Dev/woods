@@ -12,8 +12,7 @@
 
             $avatarUrl = preg_replace('#/+#', '/', $avatarUrl);
 
-            // Используем config('app.url') вместо жестко прописанного домена
-            $baseUrl = rtrim(config('app.url'), '/');
+            $baseUrl = 'https://woodstream.online';
             $avatarUrl = $baseUrl . $avatarUrl;
         }
     }

@@ -29,8 +29,7 @@
 
             $img = preg_replace('#/+#', '/', $img);
 
-            // Используем config('app.url') вместо жестко прописанного домена
-            $baseUrl = rtrim(config('app.url'), '/');
+            $baseUrl = 'https://woodstream.online';
             $img = $baseUrl . $img;
 
             return $img;
