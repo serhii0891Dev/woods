@@ -268,6 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (similarSwiperEl) {
         const similarSwiper = new Swiper('.similar-swiper .swiper', {
             slidesPerView: "auto",
+            slidesPerGroup: 2,
             spaceBetween: 12,
             navigation: {
                 nextEl: '.similar-button__next',
@@ -292,6 +293,8 @@ document.addEventListener('DOMContentLoaded', () => {
         similarSwiper.on('update', forceSimilarSlideWidth);
         similarSwiper.on('slideChange', forceSimilarSlideWidth);
         similarSwiper.on('resize', forceSimilarSlideWidth);
+        similarSwiper.on('beforeInit', forceSimilarSlideWidth);
+        similarSwiper.on('afterInit', forceSimilarSlideWidth);
     }
 
     const catalogFilterOpener = document.querySelector('.catalog-filter__opener');
