@@ -262,46 +262,26 @@ document.addEventListener('DOMContentLoaded', () => {
         },
     });
 
-
     // similar swiper
-    const similarSwiperEl = document.querySelector('.similar-swiper .swiper');
-    if (similarSwiperEl) {
-        const similarSwiper = new Swiper('.similar-swiper .swiper', {
-            slidesPerView: "auto",
-            slidesPerGroup: 2,
-            spaceBetween: 12,
-            navigation: {
-                nextEl: '.similar-button__next',
-                prevEl: '.similar-button__prev',
+    const similarSwiper = new Swiper('.similar-swiper .swiper', {
+        slidesPerView: 2.5,
+        spaceBetween: 24,
+        navigation: {
+            nextEl: '.similar-button__next',
+            prevEl: '.similar-button__prev',
+        },
+        loop: true,
+        breakpoints: {
+            1: {
+                slidesPerView: 1.8,
+                spaceBetween: 12,
             },
-            loop: true,
-            breakpoints: {
-                1191: {
-                    spaceBetween: 24,
-                }
-            },
-        });
-
-        const forceSimilarSlideWidth = () => {
-            const slides = document.querySelectorAll('.similar-swiper .swiper-slide');
-            const isMobile = window.innerWidth <= 1190;
-            slides.forEach(slide => {
-                if (isMobile) {
-                    slide.style.setProperty('width', '200px', 'important');
-                } else {
-                    slide.style.removeProperty('width');
-                }
-            });
-        };
-
-        forceSimilarSlideWidth();
-        similarSwiper.on('update', forceSimilarSlideWidth);
-        similarSwiper.on('slideChange', forceSimilarSlideWidth);
-        similarSwiper.on('resize', forceSimilarSlideWidth);
-        similarSwiper.on('beforeInit', forceSimilarSlideWidth);
-        similarSwiper.on('afterInit', forceSimilarSlideWidth);
-        window.addEventListener('resize', forceSimilarSlideWidth);
-    }
+            1191: {
+                slidesPerView: 4,
+                spaceBetween: 29,
+            }
+        },
+    });
 
     const catalogFilterOpener = document.querySelector('.catalog-filter__opener');
     const catalogFilter = document.querySelector('.catalog-filter');
