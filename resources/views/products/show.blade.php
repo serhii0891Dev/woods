@@ -276,9 +276,6 @@
         .product-form {
             top: 600px !important;
         }
-        .similar-swiper .swiper-slide {
-            width: 200px !important;
-        }
     }
 </style>
 
@@ -296,40 +293,31 @@
             <div class="swiper">
                 <div class="swiper-wrapper">
                     @foreach($similarProducts as $similar)
-                        <div class="swiper-slide">
-                            <div class="similar-item">
-                                <a href="{{ $similar->url }}" class="similar-item__image">
-                                    <img src="{{ $similar->main_image }}" alt="{{ $similar->name }}">
-                                </a>
-                                <div class="similar-item__content">
-                                    <div class="similar-item__info">
-                                        <span class="similar-item__code">{{ $similar->model ?? 'N/A' }}</span>
-                                        <p class="similar-item__status">
-                                            <img src="{{ asset('images/icons/check-icon.svg') }}" alt=""> 
-                                            @if($similar->availability == 5)
-                                                Продан
-                                            @elseif($similar->availability == 10)
-                                                Скоро в продаже
-                                            @elseif($similar->availability == 8)
-                                                Под заказ
-                                            @else
-                                                В наличии
-                                            @endif
-                                        </p>
-                                    </div>
-                                    <div class="similar-item__price">
-                                        @if($similar->availability == 5)
-                                            <span style="color: #999;">Продано</span>
-                                        @else
-                                            {{ number_format($similar->price, 0, ',', ' ') }} ₽
-                                        @endif
-                                    </div>
-                                    <h3 class="similar-item__title">
-                                        {{ $similar->name }}
-                                    </h3>
+                    <div class="swiper-slide">
+                        <div class="similar-item">
+                            <a href="{{ $similar->url }}" class="similar-item__image">
+                                <img src="{{ $similar->main_image }}" alt="{{ $similar->name }}">
+                            </a>
+                            <div class="similar-item__content">
+                                <div class="similar-item__info">
+                                    <span class="similar-item__code">{{ $similar->model ?? 'N/A' }}</span>
+                                    <p class="similar-item__status">
+                                        <img src="{{ asset('images/icons/check-icon.svg') }}" alt=""> В наличии
+                                    </p>
                                 </div>
+                                <div class="similar-item__price">
+                                    @if($similar->availability == 5)
+                                        <span style="color: #999;">Продано</span>
+                                    @else
+                                        {{ number_format($similar->price, 0, ',', ' ') }} ₽
+                                    @endif
+                                </div>
+                                <h3 class="similar-item__title">
+                                    {{ $similar->name }}
+                                </h3>
                             </div>
                         </div>
+                    </div>
                     @endforeach
                 </div>
             </div>
