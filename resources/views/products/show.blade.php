@@ -121,23 +121,10 @@
                             <span class="product-details__value">{{ $product->century }}</span>
                         </div>
                     @endif
-                    <div class="product-details__item">
-                        <span class="product-details__title">Дата поступления:</span>
-                        <span class="product-details__line"></span>
-                        <span class="product-details__value">
-                            @if($product->arrived_at)
-                                {{ $product->arrived_at->format('d.m.Y') }}
-                            @elseif($product->created_at)
-                                {{ $product->created_at->format('d.m.Y') }}
-                            @else
-                                —
-                            @endif
-                        </span>
-                    </div>
                 </div>
             </div>
 
-                          <div class="product-action">
+            <div class="product-action">
                 <form class="product-form">
                     <input type="hidden" name="product_id" id="product_id" value="{{ $product->id }}">
                     <div class="product-type">
@@ -177,7 +164,7 @@
                         </label>
                         <input type="tel" placeholder="Телефон" class="product-input" pattern="\+7[0-9]{10}" required>
                         <input type="email" placeholder="E-mail" class="product-input">
-                        <button type="button" class="product-button">
+                        <button class="product-button">
                             Оформить заказ
                             <span class="product-button__arrow">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="6" height="11" viewBox="0 0 6 11" fill="none">
@@ -216,12 +203,12 @@
                                     </defs>
                                 </svg>
                             </span>
-                            Примерные размеры
+                            Точные размеры
                         </div>
                         @if($product->size)
                             <span class="product-additions__btn">{{ $product->size }}</span>
                         @else
-                            <a href="javascript:void(0);" class="product-additions__btn product-additions__btn--request" data-request-type="size">Запросить</a>
+                            <a href="#" class="product-additions__btn">Запросить</a>
                         @endif
                     </div>
                     <div class="product-additions__item">
@@ -241,43 +228,13 @@
                             </span>
                             Дополнительные фотографии
                         </div>
-                        <a href="javascript:void(0);" class="product-additions__btn product-additions__btn--request" data-request-type="photos">Запросить</a>
+                        <a href="#" class="product-additions__btn">Запросить</a>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-  </section>
-  
-<style>
-    .product-form {
-        top: 0px !important;
-        transition: border 0.3s ease, box-shadow 0.3s ease;
-        border-radius: 14px;
-        padding: 20px;
-    }
-    .product-form--highlight {
-        border: 2px solid #4CAF50 !important;
-        animation: highlightPulse 2s ease-in-out;
-        box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
-    }
-    @keyframes highlightPulse {
-        0% {
-            box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
-        }
-        50% {
-            box-shadow: 0 0 0 12px rgba(76, 175, 80, 0);
-        }
-        100% {
-            box-shadow: 0 0 0 0 rgba(76, 175, 80, 0);
-        }
-    }
-    @media (max-width: 1190px) {
-        .product-form {
-            top: 600px !important;
-        }
-    }
-</style>
+</section>
 
 @if($similarProducts->count() > 0)
 <section class="similar">
@@ -460,98 +417,5 @@
     дома или в заведении не составит труда. Ведь в нашем магазине есть комплекты и предметы мебели,
     чтобы оборудовать настоящие комнаты и любые пространства.
     </x-seo-text>
-
-<script>
-(function() {
-    console.log('=== PRODUCT REQUEST BUTTONS SCRIPT LOADED ===');
-    
-    function initRequestButtons() {
-        console.log('initRequestButtons: START');
-        
-        const requestButtons = document.querySelectorAll('.product-additions__btn--request');
-        const productForm = document.querySelector('.product-form');
-        
-        console.log('Found requestButtons:', requestButtons.length);
-        console.log('Found productForm:', productForm ? 'YES' : 'NO');
-        
-        if (requestButtons.length === 0) {
-            console.error('ERROR: No request buttons found!');
-            return;
-        }
-        
-        if (!productForm) {
-            console.error('ERROR: product-form not found!');
-            return;
-        }
-        
-        requestButtons.forEach((button, index) => {
-            console.log('Setting up button', index, button);
-            
-            button.addEventListener('click', function(e) {
-                console.log('=== BUTTON CLICKED ===', index);
-                console.log('Event:', e);
-                console.log('Button:', this);
-                console.log('Window width:', window.innerWidth);
-                
-                e.preventDefault();
-                e.stopPropagation();
-                e.stopImmediatePropagation();
-                
-                const isMobile = window.innerWidth <= 1190;
-                console.log('Is mobile:', isMobile);
-                
-                if (!isMobile) {
-                    console.log('Not mobile, returning');
-                    return false;
-                }
-                
-                const requestType = this.getAttribute('data-request-type');
-                console.log('Request type:', requestType);
-                
-                console.log('Adding highlight class to form');
-                productForm.classList.add('product-form--highlight');
-                console.log('Form classes:', productForm.className);
-                
-                const formRect = productForm.getBoundingClientRect();
-                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-                const formPosition = formRect.top + scrollTop - 100;
-                
-                console.log('Form position:', formPosition);
-                console.log('Current scroll:', scrollTop);
-                console.log('Form rect:', formRect);
-                
-                console.log('Starting scroll...');
-                window.scrollTo({
-                    top: formPosition,
-                    behavior: 'smooth'
-                });
-                
-                console.log('Scroll initiated, setting timeout to remove highlight');
-                
-                setTimeout(() => {
-                    console.log('Removing highlight class');
-                    productForm.classList.remove('product-form--highlight');
-                }, 3000);
-                
-                return false;
-            }, true);
-            
-            console.log('Button', index, 'event listener added');
-        });
-        
-        console.log('initRequestButtons: COMPLETE');
-    }
-    
-    if (document.readyState === 'loading') {
-        console.log('Document still loading, waiting for DOMContentLoaded');
-        document.addEventListener('DOMContentLoaded', initRequestButtons);
-    } else {
-        console.log('Document already loaded, running immediately');
-        initRequestButtons();
-    }
-    
-    console.log('=== SCRIPT INITIALIZATION COMPLETE ===');
-})();
-</script>
 
 @endsection
