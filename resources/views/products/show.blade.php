@@ -137,8 +137,8 @@
                 </div>
             </div>
 
-            <div class="product-action">
-                <form class="product-form">
+                          <div class="product-action">
+                <form class="product-form" style="top: 620px !important;">
                     <input type="hidden" name="product_id" id="product_id" value="{{ $product->id }}">
                     <div class="product-type">
                         <img src="{{ asset('images/icons/check-icon.svg') }}" alt="">
