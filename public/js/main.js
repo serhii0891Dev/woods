@@ -803,8 +803,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
             
+            const productIdInput = productForm.querySelector('input[name="product_id"]');
             const formData = {
-                product_id: parseInt(window.location.pathname.split('/').pop()),
+                product_id: parseInt(productIdInput ? productIdInput.value : window.location.pathname.split('/')[2] || 0),
                 name: nameInput.value.trim(),
                 phone: phoneInput.value.trim(),
                 email: emailInput.value.trim(),

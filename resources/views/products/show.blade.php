@@ -139,6 +139,7 @@
 
             <div class="product-action">
                 <form class="product-form">
+                    <input type="hidden" name="product_id" id="product_id" value="{{ $product->id }}">
                     <div class="product-type">
                         <img src="{{ asset('images/icons/check-icon.svg') }}" alt="">
                         <span>
