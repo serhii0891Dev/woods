@@ -724,9 +724,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Product additions request buttons (mobile only)
     const requestButtons = document.querySelectorAll('.product-additions__btn--request');
-    const modalLogin = document.querySelector('.modal-login');
+    const productForm = document.querySelector('.product-form');
     
-    if (requestButtons.length > 0 && modalLogin) {
+    if (requestButtons.length > 0 && productForm) {
         requestButtons.forEach(button => {
             button.addEventListener('click', function(e) {
                 e.preventDefault();
@@ -739,8 +739,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
                 
                 const requestType = this.getAttribute('data-request-type');
-                modalLogin.classList.add('modal--show');
-                document.body.style.overflow = 'hidden';
+                
+                productForm.classList.add('product-form--highlight');
+                
+                const formPosition = productForm.getBoundingClientRect().top + window.pageYOffset - 100;
+                
+                window.scrollTo({
+                    top: formPosition,
+                    behavior: 'smooth'
+                });
+                
+                setTimeout(() => {
+                    productForm.classList.remove('product-form--highlight');
+                }, 3000);
                 
                 return false;
             }, true);

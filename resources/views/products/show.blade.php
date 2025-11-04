@@ -253,6 +253,23 @@
 <style>
     .product-form {
         top: 0px !important;
+        transition: border 0.3s ease, box-shadow 0.3s ease;
+    }
+    .product-form--highlight {
+        border: 1px solid #4CAF50 !important;
+        animation: highlightPulse 2s ease-in-out;
+        box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
+    }
+    @keyframes highlightPulse {
+        0% {
+            box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
+        }
+        50% {
+            box-shadow: 0 0 0 8px rgba(76, 175, 80, 0);
+        }
+        100% {
+            box-shadow: 0 0 0 0 rgba(76, 175, 80, 0);
+        }
     }
     @media (max-width: 1190px) {
         .product-form {
