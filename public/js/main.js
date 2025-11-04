@@ -264,25 +264,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // similar swiper
-    const similarSwiper = new Swiper('.similar-swiper .swiper', {
-        slidesPerView: 2.5,
-        spaceBetween: 24,
-        navigation: {
-            nextEl: '.similar-button__next',
-            prevEl: '.similar-button__prev',
-        },
-        loop: true,
-        breakpoints: {
-            1: {
-                slidesPerView: 1.8,
-                spaceBetween: 12,
+    const similarSwiperEl = document.querySelector('.similar-swiper .swiper');
+    if (similarSwiperEl) {
+        const similarSwiper = new Swiper('.similar-swiper .swiper', {
+            slidesPerView: "auto",
+            spaceBetween: 12,
+            navigation: {
+                nextEl: '.similar-button__next',
+                prevEl: '.similar-button__prev',
             },
-            1191: {
-                slidesPerView: 4,
-                spaceBetween: 29,
-            }
-        },
-    });
+            loop: true,
+            breakpoints: {
+                1191: {
+                    spaceBetween: 24,
+                }
+            },
+        });
+
+        const forceSimilarSlideWidth = () => {
+            const slides = document.querySelectorAll('.similar-swiper .swiper-slide');
+            slides.forEach(slide => {
+                slide.style.setProperty('width', '200px', 'important');
+            });
+        };
+
+        forceSimilarSlideWidth();
+        similarSwiper.on('update', forceSimilarSlideWidth);
+        similarSwiper.on('slideChange', forceSimilarSlideWidth);
+        similarSwiper.on('resize', forceSimilarSlideWidth);
+    }
 
     const catalogFilterOpener = document.querySelector('.catalog-filter__opener');
     const catalogFilter = document.querySelector('.catalog-filter');
