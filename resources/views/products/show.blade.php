@@ -247,9 +247,14 @@
             </div>
         </div>
     </div>
-</section>
-
+  </section>
+  
 @if($similarProducts->count() > 0)
+<style>
+    .similar-swiper .swiper-slide {
+        width: 200px !important;
+    }
+</style>
 <section class="similar">
     <div class="container">
         <div class="section-top">
